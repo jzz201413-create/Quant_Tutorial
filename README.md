@@ -7,6 +7,10 @@
 
 ## 可视化课堂 / Visual classroom
 
+**[互动金融实验室](ui/LAB.md)**　下载并双击 [Quant_Tutorial.html](ui/Quant_Tutorial.html)，点页眉「实验室」。用同一组合成样本检验异常值、训练期选优与换手费用。原五课和研究记录保留，实验独立导出，可用 Python 复算。
+
+Open the downloaded HTML and select **EN → Lab**. Explore ranking, holdout failure and turnover costs offline. [Methods and replay](ui/LAB.md). Browser exercises only, no engine execution or investment advice.
+
 不想使用命令行？打开 [ui/Quant_Tutorial.html](ui/Quant_Tutorial.html) 即可在本地浏览器完成五节互动课堂，参见 [UI说明](ui/README.md)。不需要联网或运行 Python，合成图表与构建期固定上游证据明确分开。
 
 Prefer a graphical introduction? Open the local [single-file classroom](ui/Quant_Tutorial.html). See [UI details](ui/README.md). All exercises are synthetic, and the upstream evidence is a fixed build-time artifact, not a live engine.

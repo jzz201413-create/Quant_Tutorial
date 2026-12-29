@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JZiWBF1q2hi8ZvH2CBpAppY7KFock2JcUmub0v9tlzk=' 'sha256-pSXZ0HhGv0AP1NzjxaAYFjG9ievFj2eNliB3SCG+daw=' 'sha256-dk1hpscfG9vuQIbQ3K/eWUA4IHg3mTIzD2U/J7Xov1s=' 'sha256-2PuXrg/qDgeiA4X3cdq1PCtHruh4Wj+KWCN5ke3mbdo=' 'sha256-ZxCLJunJCcbKce10Fft/TDj3DxaxBUxbXjs9zrcokk8='; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JZiWBF1q2hi8ZvH2CBpAppY7KFock2JcUmub0v9tlzk=' 'sha256-pSXZ0HhGv0AP1NzjxaAYFjG9ievFj2eNliB3SCG+daw=' 'sha256-dk1hpscfG9vuQIbQ3K/eWUA4IHg3mTIzD2U/J7Xov1s=' 'sha256-2PuXrg/qDgeiA4X3cdq1PCtHruh4Wj+KWCN5ke3mbdo=' 'sha256-ZxCLJunJCcbKce10Fft/TDj3DxaxBUxbXjs9zrcokk8=' 'sha256-RQtnMf+IsPGt4WyGBFbMS6yNNZoMO5yYGH8W3jAmVPs=' 'sha256-mZYYt4rgaxIB7B2LPDjzW4ZnV3J5RMembGaYm29vMDk='; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Quant_Tutorial</title>
 <link rel="icon" href="data:,">
 <style>*{box-sizing:border-box}
@@ -243,7 +243,65 @@ nav [aria-current] small{font-weight:800}
 #content code{display:block;overflow-wrap:anywhere;word-break:break-word;margin:.45rem 0 1rem;font-size:.82em;}
 
 #content,.dialogHead h2{min-width:0;overflow-wrap:anywhere;word-break:break-word;}
+
+/* Optional lab, isolated from lesson controls */
+#switchLab{color:var(--red);margin-right:1.4em}
+.inLab main,.inLab #notes,.inLab footer{display:none}
+.inLab #switchLab{margin:0}
+#studio .intro p,#board p,.fine,#restore{color:var(--muted);font-size:var(--small)}
+#studio .intro p{margin-top:.55em}
+#restore{white-space:nowrap}
+#studio nav{margin-inline:6%}
+.sheet{background:white;border:1px solid var(--edge);border-radius:var(--radius);padding:var(--pad);min-width:0;display:flex;flex-direction:column}
+#board p{margin:.8em 0 1em}
+#studio table{border-collapse:collapse;width:100%;margin-top:.7em;text-align:center;font-size:.94em}
+#studio tr{border-bottom:1px solid #e3e7ef}
+#studio thead{color:var(--muted);background:var(--bg);font-size:.88em}
+#studio td,#studio th{padding:.32em .12em}
+#studio td>div,.barrow{display:grid;grid-template-columns:1fr 3em;align-items:center;text-align:right}
+#studio td:has(.axis){width:37%}
+.axis{position:relative;background:#f2f5f9;height:.85em;border-radius:4px}
+.axis:after{content:"";position:absolute;left:50%;height:150%;top:-25%;width:1px;background:#8392aa}
+.axis i{position:absolute;height:100%;border-radius:3px}
+.barrow{grid-template-columns:5.5em 1fr 3em;line-height:1.6}
+.barrow span{text-align:left}
+.bridge{margin:1em 0;font-size:1.13em;line-height:2}
+.period{font-size:.91em;margin-top:.65em}
+.knobs{display:flex;gap:1.4em;border-top:1px solid var(--edge);padding-top:.85em;margin-top:auto;font-size:var(--small)}
+.knobs label{flex:1;min-width:0}
+.knobs label:has(:disabled){opacity:.62}
+.knobs span{display:flex;justify-content:space-between;gap:.3em}
+.knobs output{font-weight:700;color:var(--red);white-space:nowrap}
+#reading strong{display:block;font-size:clamp(36px,3.5vw,58px);color:#ff885e;line-height:1.4;margin:.15em 0}
+#reading dl{font-size:.96em}
+#reading p{border-top:1px solid #657087;padding-top:1em;margin:1em 0}
+#reading small{color:#ced6e5;display:block;margin-bottom:1.3em}
+#downloadLab{margin-top:auto;font-size:1em;min-height:50px}
+#checkLab{font-size:14px}
+.fine{text-align:center;padding:0 0 1.5em}
+@media(max-width:740px){
+ #studio nav{margin-inline:0}
+ #studio nav button{width:33.33%}
+ #studio .intro{margin-bottom:0}
+ #studio .sheet{padding:14px}
+ .knobs{flex-direction:column;gap:.45em}
+ #studio table{font-size:clamp(12px,3.45vw,16px)}
+ #studio td:has(.axis){width:30%}
+ #studio td>div{grid-template-columns:1fr 2em}
+ #switchLab{margin-right:.7em}
+}
+@media(max-width:480px){
+ header button .icon{display:none}
+ header button{font-size:13px}
+ header i{margin-inline:.4em}
+}
+@media(max-width:360px){
+ .brand{font-size:16px}
+ header button{font-size:12px}
+}
 </style>
+
+
 
 
 
@@ -252,7 +310,7 @@ nav [aria-current] small{font-weight:800}
 </head>
 <body>
 <header><div class="wrap"><div class="brand" lang="en">Quant<span>_</span>Tutorial</div>
-<button id="notes"></button><i></i><button id="lang"></button></div></header>
+<button id="switchLab"></button><button id="notes"></button><i></i><button id="lang"></button></div></header>
 <main class="wrap">
 <nav></nav>
 <div class="intro"><div><h1 tabindex="-1"></h1><p id="lead"></p></div><button id="info"></button></div>
@@ -262,6 +320,7 @@ nav [aria-current] small{font-weight:800}
 <button class="primary" id="ask"></button>
 </aside></div>
 </main>
+<div class="wrap" role="main" id="studio" hidden></div>
 <footer><div class="wrap"><span id="safety"></span><span id="progress"></span></div></footer>
 <dialog aria-labelledby="dialogTitle"><div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close"></button></div><div id="content"></div></dialog>
 <script>// All amounts in this fixture use integer fen. No market or engine data.
@@ -700,6 +759,230 @@ function notes(){
 }
 $('#notes').onclick=notes;
 render();
+</script>
+<script>// Standalone classroom arithmetic. No engine, feeds or trading interfaces.
+'use strict';
+globalThis.QTPanel=(()=>{
+  const seed=20261230, defaults={day:1,shock:60,weight:0,fee:10,interval:1};
+  function limit(n,min,max){
+    if(!Number.isInteger(n)||n<min||n>max)throw RangeError('Outside integer domain');
+    return n;
+  }
+  function fixture(){
+    let state=seed;
+    const next=n=>((state=Math.imul(state,1664525)+1013904223>>>0)>>>8)%n;
+    return Array.from({length:19},(_,i)=>{
+      const ids=[...'ABCDEF'];
+      for(let j=5;j;j--){
+        const k=next(j+1);
+        [ids[j],ids[k]]=[ids[k],ids[j]];
+      }
+      const features=[-2,-1,0,0,1,2].map((f,j)=>({id:ids[j],f,z:[1,2,-1,1,-2,-1][j]}));
+      const labels=features.map(({id,f,z})=>({id,bp:i===0?3*f:
+        4*f+[10,1,-8][Math.floor((i-1)/6)]*z+next(3)-1}));
+      return {day:i+1,end:i+2,features,labels};
+    });
+  }
+  const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  const ranks=a=>a.map(v=>a.filter(x=>x<v).length+(1+a.filter(x=>x===v).length)/2);
+  function corr(a,b){
+    if(!a.length||a.length!==b.length||![...a,...b].every(Number.isFinite))throw RangeError('Invalid pairs');
+    const center=x=>{const m=mean(x);return x.map(v=>v-m)};
+    const x=center(a),y=center(b),dot=(u,v)=>u.reduce((s,n,i)=>s+n*v[i],0);
+    const denom=Math.sqrt(dot(x,x)*dot(y,y));
+    return denom?Number((dot(x,y)/denom).toFixed(8)):null;
+  }
+  // Only the current snapshot enters scoring. Highest score first, ID breaks selection ties.
+  function score(features,w){
+    limit(w,0,4);
+    if(!features.length)throw RangeError('Empty snapshot');
+    return features.map(({id,f,z})=>({id,f,z,s:limit(f,-2,2)+w*limit(z,-2,2)}))
+      .sort((a,b)=>b.s-a.s||(a.id<b.id?-1:1));
+  }
+  function settle(day,id){
+    if(day.end!==day.day+1)throw RangeError('Label horizon');
+    return limit(day.labels.find(x=>x.id===id)?.bp,-100,100);
+  }
+  function cross(d,w,shock){
+    const rows=score(d.features,w);
+    const x=rows.map(r=>r.s),y=rows.map(r=>settle(d,r.id)+(d.day===1&&r.f===-2?shock:0));
+    const rx=ranks(x),ry=ranks(y);
+    return {ic:corr(x,y),rankIC:corr(rx,ry),rows:rows.map((r,i)=>({...r,rank:rx[i],bp:y[i],outRank:ry[i]}))};
+  }
+  function segment(days,w,interval=1){
+    if(days.length!==6)throw RangeError('Split length');
+    let held=null;
+    const path=days.map((d,i)=>{
+      const id=i%interval===0?score(d.features,w)[0].id:held;
+      const legs=(held===null?1:id===held?0:2)+(i===5?1:0);
+      held=id;
+      return {day:d.day,id,legs,bp:settle(d,id)};
+    });
+    return {w,path,gross:path.reduce((s,r)=>s+r.bp,0),legs:path.reduce((s,r)=>s+r.legs,0)};
+  }
+  function run(p=defaults,data=fixture()){
+    if(Object.keys(p).sort().join()!==Object.keys(defaults).sort().join())throw TypeError('Parameters');
+    const {day,shock,weight,fee,interval}=p;
+    limit(day,1,19);limit(shock,0,80);limit(weight,0,4);limit(fee,0,20);limit(interval,1,6);
+    if(data.length!==19||data.some((d,i)=>d.day!==i+1||d.end!==i+2||
+      [d.features,d.labels].some(a=>a.map(r=>r.id).sort().join(',')!=='A,B,C,D,E,F')))
+      throw RangeError('Unaligned panel');
+    for(const d of data){
+      for(const {f,z} of d.features){limit(f,-2,2);limit(z,-2,2)}
+      for(const {bp} of d.labels)limit(bp,-100,100);
+    }
+    const train=data.slice(1,7),valid=data.slice(7,13),test=data.slice(13);
+    const trials=[0,1,2,3,4].map(w=>segment(train,w).gross);
+    const winner=trials.indexOf(Math.max(...trials));
+    const compare=w=>[train,valid,test].map(days=>segment(days,w).gross);
+    const base=segment(test,0,interval),cost=fee*base.legs;
+    return {cross:cross(data[day-1],weight,shock),trials,winner,frozen:compare(winner),
+      baseline:compare(0),manual:compare(weight),fees:{...base,cost,net:base.gross-cost}};
+  }
+  async function hash(value){
+    const bytes=new TextEncoder().encode(JSON.stringify(value));
+    return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  async function record(params){
+    const inputs=fixture(),parameters={...params},results=run(parameters,inputs);
+    const body={schema:'qt-panel/1',source:'BROWSER_SYNTHETIC_ONLY',engineReplay:null,
+      executionAllowed:false,notInvestmentAdvice:true,seed,units:'returns and fee per side in bp; interval in days; shock in bp on D1 only',
+      splits:[[2,7],[8,13],[14,19]],inputs,fixtureSHA256:await hash(inputs),parameters,results};
+    if(body.fixtureSHA256!=='90f40d3bd64bbe8f1c83a92755d1de8f2647ebc50c02b94c76ec06dc413c8716')
+      throw Error('Unexpected classroom fixture');
+    return {...body,sha256:await hash(body)};
+  }
+  async function verify(obj){
+    try{return JSON.stringify(obj)===JSON.stringify(await record(obj.parameters))}catch{return false}
+  }
+  return Object.freeze({defaults:Object.freeze(defaults),fixture,corr,ranks,score,run,record,verify});
+})();
+</script>
+<script>'use strict';
+(()=>{
+  const root=$('#studio'), api=QTPanel, p={...api.defaults};
+  let tab=0;
+  const signed=n=>(n>0?'+':'')+n;
+  const active=()=>location.hash==='#lab';
+  const names=()=>[t('截面排序','Ranking'),t('样本外','Holdout'),t('换手成本','Turnover')];
+  const controls=()=>[
+    ['day','weight','shock'],['weight'],['fee','interval']
+  ][tab];
+  const fields=()=>({
+    day:[t('评分日','Score day'),1,19,'D'],
+    weight:[t('模型权重 w','Weight w'),0,4,''],
+    shock:[t('D1 最低 F 的标签冲击','D1 shock to lowest F'),0,80,' bp'],
+    fee:[t('单边费用','Fee per side'),0,20,' bp'],
+    interval:[t('调仓间隔','Review every'),1,6,t(' 天',' d')]
+  });
+  function route(){
+    const open=active();
+    document.body.classList.toggle('inLab',open);
+    $('#switchLab').textContent=open?t('← 五节课','← Course'):t('实验室 ↗','Lab ↗');
+    root.hidden=!open;
+    if(!open){
+      document.title=L(lessons[page].name)+' · Quant_Tutorial';
+      return;
+    }
+    document.title=t('合成金融实验室','Synthetic finance lab')+' · Quant_Tutorial';
+    const titles=[t('一个极端值，能改变结论吗？','Can one outlier flip the sign?'),
+      t('训练第一，换一段时间呢？','Does the training winner hold up?'),
+      t('毛收益为正，扣费后呢？','What survives after fees?')];
+    const leads=[t('把 D1 冲击从 60 拉到 0，比较原值和名次。再换一天，试试加入第二个特征。','Slide the D1 shock from 60 to 0. Compare values with ranks, then try another day and weight.'),
+      t('试试 w = 2，再与 w = 0 比较。冻结的橙色规则只用训练期选出。','Try w = 2 and compare with w = 0. Only training data selects the frozen orange rule.'),
+      t('把费用从 0 调到 10 bp，再把调仓间隔改成 2 天。观察换手和毛收益如何一起变化。','Raise fees from 0 to 10 bp, then review every two days. Check both turnover and gross return.')];
+    root.innerHTML=`<nav aria-label="${document.title}">${names().map((n,i)=>`<button data-tab="${i}" ${tab===i?'aria-current="step"':''}><span>0${i+1}</span><strong>${n}</strong><small>${n}</small></button>`).join('<i></i>')}</nav>
+      <div class="intro"><div><h1 tabindex="-1">${titles[tab]}</h1><p>${leads[tab]}</p></div>
+      <button id="restore">↺ ${t('恢复示例','Reset example')}</button></div>
+      <div class="lab"><div class="sheet">
+        <div id="board"></div>
+        <div class="knobs">${controls().map(k=>{
+          const [label,min,max]=fields()[k];
+          return `<label><span>${label} <output id="out-${k}"></output></span>
+            <input id="${k}" type="range" aria-label="${label}" min="${min}" max="${max}" value="${p[k]}"></label>`;
+        }).join('')}</div></div>
+        <aside><div id="reading" aria-live="polite"></div>
+          <button class="primary" id="downloadLab">${t('导出实验','Export lab')} ↓ JSON</button>
+          <div id="checkLab" role="status"></div></aside></div>
+      <div class="fine">${t('固定合成数据 · 种子 20261230 · 1 bp = 0.01% · 浏览器教学计算，无真实行情、交易或投资建议。','Synthetic seed 20261230 · 1 bp = 0.01% · Browser arithmetic only. No market data, trades or investment advice.')}</div>`;
+    root.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+      tab=Number(b.dataset.tab);route();root.querySelector('[aria-current]').focus();
+    });
+    $('#restore').onclick=()=>{Object.assign(p,api.defaults);route();$('#restore').focus()};
+    root.querySelectorAll('input').forEach(el=>el.oninput=()=>{p[el.id]=el.valueAsNumber;updateLab()});
+    $('#downloadLab').onclick=download;
+    updateLab();
+  }
+  async function download(){
+    const status=$('#checkLab');
+    try{
+      const record=await api.record(p);
+      if(!await api.verify(record))throw Error();
+      const a=document.createElement('a');
+      a.download='QT-panel.json';
+      a.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+      a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+      status.textContent=t('已复算 · SHA-256 ','Replayed · SHA-256 ')+record.sha256.slice(0,12);
+    }catch{status.textContent=t('无法验证，请检查浏览器 WebCrypto 支持。','Verification unavailable. Check WebCrypto support.')}
+  }
+  function bar(n,max,alt=false){
+    return `<div class="axis"><i style="left:${50+Math.min(n,0)*50/max}%;width:${Math.abs(n)*50/max}%;background:${alt?'#167978':'var(--hot)'}"></i></div>`;
+  }
+  const lines=rows=>`<dl>${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+  const row=(name,n,max,alt)=>`<div class="barrow"><span>${name}</span>${bar(n,max,alt)}<b>${signed(n)}</b></div>`;
+  function rankView({cross:c}){
+    const max=Math.max(...c.rows.map(r=>Math.abs(r.bp)),1);
+    const fmt=n=>n===null?t('无方差','No variance'):n.toFixed(3);
+    return [`<h2>D${p.day} → D${p.day+1}　${t('次日收益','Next return')} · bp</h2>
+      <table><thead><tr><th>ID</th><th>F</th><th>Z</th><th>S</th><th>${t('分秩','Rank S')}</th><th>bp</th><th>${t('收益秩','Rank bp')}</th></tr></thead>
+      <tbody>${c.rows.map(r=>`<tr><th>${r.id}</th><td>${r.f}</td><td>${r.z}</td><td><b>${r.s}</b></td><td>${r.rank}</td><td><div>${bar(r.bp,max,r.bp<0)}<b>${signed(r.bp)}</b></div></td><td>${r.outRank}</td></tr>`).join('')}</tbody></table>
+      <p>${t('S = F + w × Z。w = 0 只看因子 F。F、Z 为当天已知的无量纲特征，收益在次日才揭晓。','S = F + w × Z. Set w = 0 for F alone. Both inputs are unitless and known today. Returns arrive tomorrow.')}</p>`,
+      'RankIC',fmt(c.rankIC),[['IC',fmt(c.ic)],[t('最高分','Top score'),c.rows[0].id+' · '+c.rows[0].s]],
+      c.ic*c.rankIC<0?t('两者符号相反。看表中最长的条形，极端幅度能拉动 IC，秩只记录相对位置。','Opposite signs. The longest bar pulls IC by magnitude. Ranks only capture order.'):
+      t('观察两列秩。名次越一致，RankIC 越接近 +1；完全逆序为 −1。','Compare the rank columns. Identical order gives +1 and reverse order gives −1.'),
+      t('同日六项。IC 是 S 与次日收益的 Pearson 相关；RankIC 是两列秩的 Pearson 相关。最小为 1，并列取平均秩。最高分并列选字母靠前者。','Six per day. IC is Pearson correlation of S and next return. RankIC uses their ranks. Lowest is 1, ties average. Top ties select alphabetically.')];
+  }
+  function splitView(r){
+    const labels=[t('训练','Train'),t('验证','Validation'),t('样本外','Holdout')];
+    return [`<h2>${t('六日毛收益合计','Six-day gross total')} · bp</h2>
+      ${labels.map((s,i)=>`<div class="period"><b>${s} · D${2+6*i}–${7+6*i}</b>
+        ${row(t('冻结','Frozen')+' '+r.winner,r.frozen[i],120,false)}
+        ${row(t('手动','Manual')+' '+p.weight,r.manual[i],120,true)}</div>`).join('')}
+      <p>${t('训练试算 · w 从 0 到 4，依次为','Training sweep · w = 0 through 4')} ${r.trials.map(signed).join(' / ')} bp</p>`,
+      t('冻结规则 · 样本外','Frozen · holdout'),signed(r.frozen[2])+' bp',
+      [[t('训练 → 样本外变化','Holdout − train'),signed(r.frozen[2]-r.frozen[0])+' bp'],[t('手动 · 样本外','Manual · holdout'),signed(r.manual[2])+' bp']],
+      t('特征 Z 与标签的关系被刻意反转。训练领先无法保证未来领先。看过样本外再调权重，手动结果只能用于探索。','The Z effect deliberately reverses. A training win need not persist. Tuning after seeing holdout makes manual results exploratory.'),
+      t('每天选 S = F + wZ 最高者，次日结算后再评分。仅按训练总和最大选 w，同分取小，验证只观察。固定本金逐日相加，未扣费。','Pick the highest S = F + wZ daily. Settle before rescoring. Maximize train total, ties favor smaller w. Validation only observes. Fixed base, additive, before costs.')];
+  }
+  function costView({fees:f}){
+    const max=Math.max(f.gross,f.cost,1);
+    return [`<h2>D14–19 · ${t('单因子基准','Factor only')} · bp</h2>
+      <div class="bridge">${row(t('毛收益','Gross'),f.gross,max,true)}${row(t('扣费','Fees'),-f.cost,max,false)}${row(t('净收益','Net'),f.net,max,true)}</div>
+      <table><thead><tr><th>${t('日期','Day')}</th>${f.path.map(x=>`<th>${x.day}</th>`).join('')}</tr></thead>
+      <tbody>${[['id',t('持有','Held')],['bp','bp'],['legs',t('单边数','Sides')]].map(([k,s])=>`<tr><th>${s}</th>${f.path.map(x=>`<td>${x[k]}</td>`).join('')}</tr>`).join('')}</tbody></table>
+      <p>${t('每次调仓选当日 F 最大者，其间持有。首次买入和期末卖出各计一次，换标的计两次，保持不变计零。','Pick the highest F at each review and hold between reviews. Entry and final exit each count once. A switch counts twice, unchanged holdings zero.')}</p>`,
+      t('扣费后合计','After fees'),signed(f.net)+' bp',
+      [[t('累计成交额 / 本金','Volume / base'),f.legs+'×'],[t('费用','Cost'),f.legs+' × '+p.fee+' bp'],[t('盈亏平衡单边费率','Break-even per side'),(f.gross/f.legs).toFixed(2)+' bp']],
+      `${f.gross} − ${f.cost} = ${f.net} bp. ${f.net<0?t('费用超过毛收益。','Fees exceed gross return.'):t('试着继续提高费率或调整间隔。','Change the rate or review interval.')}`,
+      t('样本外固定本金，逐日相加。每个单边按一份本金收费。间隔改变持有路径，换手降低不保证净收益更高。未计税和滑点。','Fixed base, additive holdout returns. Each side costs one fee on that base. Review timing changes holdings too. Lower volume need not improve net. No taxes or slippage.')];
+  }
+  function updateLab(){
+    for(const k of controls()){
+      const el=$('#'+k),unit=fields()[k][3];
+      el.style.setProperty('--p',100*(p[k]-el.min)/(el.max-el.min)+'%');
+      $('#out-'+k).textContent=k==='day'?'D'+p[k]:p[k]+unit;
+      if(k==='shock')el.disabled=p.day!==1;
+    }
+    const [chart,label,value,stats,tip,method]=[rankView,splitView,costView][tab](api.run(p));
+    $('#board').innerHTML=chart;
+    $('#reading').innerHTML=`<h2>${label}</h2><strong>${value}</strong>${lines(stats)}<p>${tip}</p><small>${method}</small>`;
+    $('#checkLab').textContent='';
+  }
+  $('#switchLab').onclick=()=>{location.hash=active()?'course':'lab'};
+  window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+  $('#lang').addEventListener('click',route);
+  route();
+})();
 </script>
 </body>
 </html>
