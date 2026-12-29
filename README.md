@@ -5,6 +5,12 @@
 
 本仓库只包含课程、练习、测试和教学入口。使用 MIT 开源 [Quant_Platform](https://github.com/jzz201413-create/Quant_Platform) 的 MarketExpert 模块作为唯一计算引擎，不复制、改写或另行维护它。课堂数据和反例全部为合成，不下载实时或历史行情，不接触个人账户，不下单。不提供投资建议。
 
+## 可视化课堂 / Visual classroom
+
+不想使用命令行？打开 [ui/Quant_Tutorial.html](ui/Quant_Tutorial.html) 即可在本地浏览器完成五节互动课堂，参见 [UI说明](ui/README.md)。不需要联网或运行 Python，合成图表与构建期固定上游证据明确分开。
+
+Prefer a graphical introduction? Open the local [single-file classroom](ui/Quant_Tutorial.html). See [UI details](ui/README.md). All exercises are synthetic, and the upstream evidence is a fixed build-time artifact, not a live engine.
+
 ## 中文 · 快速开始
 
 首次准备（如两个仓库已在电脑中，跳过 clone）。使用 Python 3.12，并在该解释器环境中具备 NumPy、scikit-learn、jsonschema，或直接使用已可运行 MarketExpert 的平台解释器。按主平台 README 建立环境；安装依赖本身可能需要联网，**已准备好环境后课堂运行不需要互联网**。

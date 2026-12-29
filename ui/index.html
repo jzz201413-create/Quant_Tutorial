@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Quant_Tutorial</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="sample.js"></script>
+<script defer src="evidence.js"></script>
+<script defer src="lessons.js"></script>
+<script defer src="charts.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap"><div class="brand" lang="en">Quant<span>_</span>Tutorial</div>
+<button id="notes"></button><i></i><button id="lang"></button></div></header>
+<main class="wrap">
+<nav></nav>
+<div class="intro"><div><h1 tabindex="-1"></h1><p id="lead"></p></div><button id="info"></button></div>
+<div class="lab"><section id="paper" aria-labelledby="paperTitle"></section><aside aria-labelledby="resultTitle">
+<div id="summary" aria-live="polite" aria-atomic="true"></div>
+<div class="hint"><h3 id="tipTitle"></h3><p id="tip"></p></div>
+<button class="primary" id="ask"></button>
+</aside></div>
+</main>
+<footer><div class="wrap"><span id="safety"></span><span id="progress"></span></div></footer>
+<dialog aria-labelledby="dialogTitle"><div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close"></button></div><div id="content"></div></dialog>
+</body>
+</html>

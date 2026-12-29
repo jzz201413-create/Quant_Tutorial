@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JZiWBF1q2hi8ZvH2CBpAppY7KFock2JcUmub0v9tlzk=' 'sha256-pSXZ0HhGv0AP1NzjxaAYFjG9ievFj2eNliB3SCG+daw=' 'sha256-dk1hpscfG9vuQIbQ3K/eWUA4IHg3mTIzD2U/J7Xov1s=' 'sha256-2PuXrg/qDgeiA4X3cdq1PCtHruh4Wj+KWCN5ke3mbdo=' 'sha256-ZxCLJunJCcbKce10Fft/TDj3DxaxBUxbXjs9zrcokk8='; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Quant_Tutorial</title>
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}
+:root{--bg:#f4f6fa;--ink:#0b1120;--muted:#4f596a;--edge:#cbd2df;--hot:#ff501c;--dark:#111929;--red:#bc360b;--pad:clamp(22px,2vw,31px);--radius:clamp(14px,1.2vw,18px);--body:clamp(16px,1.45vw,22px);--small:clamp(14px,1.25vw,19px);--h:clamp(21px,1.85vw,28px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--body)/1.5 "Segoe UI",Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,p,ol,dl,dd{margin:0}
+h2,h3{font-size:var(--h);line-height:1.35}
+small,.caption{font-size:var(--small);font-weight:400;color:var(--muted)}
+button,input{font:inherit;cursor:pointer;color:inherit}
+button{border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:40px;transition:background-color .16s,color .16s}
+button:hover{color:var(--red)}
+button:disabled{cursor:default}
+:focus-visible,.choice:has(:focus-visible){outline:3px solid #2875e2;outline-offset:4px;border-radius:5px}
+h1:focus{outline:none}
+.icon{width:1.25em;height:1.25em;flex:none}
+.wrap{width:min(95.5%,1468px);margin-inline:auto}
+header{background:#fff;border-bottom:1px solid var(--edge)}
+header .wrap,footer .wrap,.intro,.paperHead,.control>div,.dialogHead,.entry{display:flex;align-items:center;justify-content:space-between}
+header .wrap,footer .wrap{padding:0 .85%}
+header .wrap{height:clamp(62px,6.5vh,74px);font-size:var(--body);font-weight:600}
+.brand{margin-right:auto;font:italic 900 clamp(27px,2.35vw,36px)/1 "Segoe UI Black","Arial Black","Segoe UI",sans-serif;letter-spacing:.015em;transform:skew(-3deg)}
+.brand span{color:var(--hot)}
+header i{height:1.25em;width:1px;background:#97a0b0;margin:0 1.65em}
+nav{display:flex;align-items:center;justify-content:space-between;margin:clamp(20px,2.7vh,34px) 4.5% 0;gap:1.1vw}
+nav i{height:1.5px;background:#a6afbe;flex:1}
+nav button{color:#343b49;gap:.65em;font-size:clamp(16px,1.54vw,23px)}
+nav strong{font-weight:600}
+nav small{display:none}
+nav span,#timeline span{display:grid;place-items:center;font:600 1em/1 "Segoe UI",sans-serif;width:2.15em;aspect-ratio:1;border:2px solid;border-radius:50%;background:white}
+nav [aria-current]{color:var(--ink);font-size:clamp(17px,1.65vw,25px)}
+nav [aria-current] strong{font-weight:800}
+nav [aria-current] span,#timeline .active span{background:var(--hot);border-color:var(--hot);color:white}
+nav .icon{color:var(--red)}
+nav [aria-current] .icon{color:white}
+.intro{margin:clamp(24px,4.1vh,60px) .9% clamp(22px,2.9vh,36px);gap:20px}
+h1{font-size:clamp(36px,3.56vw,55px);font-weight:800;line-height:1.25;letter-spacing:-.025em;text-wrap:balance}
+#lead{margin-top:.23em;color:var(--muted);font-size:clamp(17px,1.62vw,25px);line-height:1.48}
+#info{flex:none;color:#323c4e}
+#info:hover{color:var(--red)}
+.lab{display:grid;grid-template-columns:minmax(0,1.946fr) minmax(0,1fr);gap:clamp(16px,1.25vw,20px);margin-bottom:clamp(22px,3vh,36px)}
+#paper,aside{display:flex;flex-direction:column;min-width:0;border-radius:var(--radius);padding:calc(var(--pad)*.78) var(--pad) calc(var(--pad)*.68)}
+#paper{border:1px solid #c3cbd9;background:white;min-height:clamp(458px,min(39vw,59vh),610px)}
+.paperHead{gap:8px}
+.paperHead h2 small{margin-left:.35em}
+.legend,.legend span,.hint h3,#safety,#progress{display:flex;align-items:center;gap:.6em}
+.legend{gap:1.8em;font-size:var(--small);font-weight:500}
+.legend span:before{content:"";width:2.15em;border-top:3px solid var(--hot)}
+.legend span+span:before{border-top:3px dashed #485d7b}
+#plot{flex:1;position:relative;min-height:220px;margin:.45em 0 .85em;cursor:crosshair;touch-action:pan-y}
+#plot>svg{position:absolute;inset:0}
+#readout{position:absolute;background:var(--dark);color:#fff;padding:5px 10px;font-size:14px;white-space:nowrap;border-radius:6px;pointer-events:none}
+.control{border-top:1px solid var(--edge);padding-top:.6em}
+.control label,output,.control button{font-weight:700}
+#reset{color:var(--muted);margin-left:1em;min-width:40px}
+#reset:hover{color:var(--red)}
+output{margin-left:auto;color:var(--red);font-size:1.28em}
+input[type=range]{appearance:none;display:block;width:100%;height:38px;background:transparent;margin:0;--rail:linear-gradient(to right,var(--hot) var(--p),#d4d9e2 var(--p))}
+input[type=range]::-webkit-slider-runnable-track{height:7px;background:var(--rail);border-radius:8px}
+input[type=range]::-moz-range-track{height:7px;background:var(--rail);border-radius:8px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border:3px solid var(--hot);background:white;border-radius:50%;margin-top:-9.5px;box-shadow:0 2px 6px #10172724}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:3px solid var(--hot);background:white;border-radius:50%}
+.ticks{font-size:var(--small);color:var(--muted);line-height:1.2}
+aside{color:white;background:var(--dark);padding-bottom:clamp(24px,2.7vw,42px)}
+.result{font-weight:800;font-size:clamp(58px,5.8vw,90px);line-height:1.24;letter-spacing:-.022em;margin:.04em 0 .17em}
+.result small{font-size:.38em;color:white;font-weight:700;letter-spacing:0}
+.phrase{font-size:clamp(32px,3.36vw,52px);margin:.36em 0 .45em}
+dl{font-size:1.065em;line-height:1.65}
+dl div{display:flex;justify-content:space-between;gap:8px}
+dd{text-align:right}
+.hint{border-top:1px solid #a3abb9;margin:1.12em 0 1.4em;padding-top:.85em}
+.hint h3{gap:.5em;font-size:1.16em}
+.hint .icon{color:var(--hot);stroke-width:2.6}
+.hint p{margin-top:.4em;color:#e6eaf1;line-height:1.6;font-size:var(--small)}
+.primary{width:100%;min-height:clamp(56px,5.14vw,80px);background:#ef4614;color:white;border-radius:clamp(10px,1vw,15px);font-size:1.18em;font-weight:700;gap:.7em}
+.primary:hover{background:#ce360c;color:white}
+#ask{margin:auto -2.5% 0;width:105%}
+footer{margin-top:auto;background:#ffffffbf;font-size:calc(var(--small)*1.07)}
+footer .wrap{min-height:clamp(60px,7vh,76px)}
+#progress b{font-weight:500}
+#progress em{display:flex;gap:.52em;margin-left:1em}
+#progress i{display:block;width:2em;height:.38em;border-radius:4px;background:#ccd2db}
+#progress .done{background:var(--hot)}
+#bars{flex:1;display:flex;position:relative;min-height:230px;margin:1.1em 0 2.1em;background:linear-gradient(transparent calc(50% - 1px),#667187 50%,transparent calc(50% + 1px))}
+#bars button{flex:1;position:relative;font-size:var(--small)}
+#bars span{background:#94a3ba;position:absolute;width:63%;border-radius:4px}
+#bars b,#bars small{position:absolute;font-weight:500}
+#bars small{top:100%}
+#bars [aria-pressed=true],#bars [aria-pressed=true] small{color:var(--red);font-weight:bold}
+#bars button:hover span,#bars [aria-pressed=true] span{background:var(--hot)}
+.ruler{display:flex;align-items:center;flex:1;min-height:205px}
+.track{width:100%;position:relative;display:grid;grid-template-columns:var(--edge) auto 20%;margin-top:1.3em;text-align:center}
+.track span{background:#dfe4ed;font-weight:bold;color:#465163;padding:.65em 0}
+.track span:first-of-type{border-radius:12px 0 0 12px;background:#667690;color:white}
+.track span:last-of-type{border-radius:0 12px 12px 0}
+.track:not(.low) span:nth-of-type(2),.track.low span:first-of-type{background:#ffc38f;color:#6d310d}
+.track b,.track small{position:absolute;transform:translateX(-50%)}
+.track b{left:50%;bottom:calc(100% + 16px);padding:.1em .7em;border-radius:8px;background:var(--red);color:white}
+.track b:after{content:'';position:absolute;top:100%;left:calc(50% - 9px);border:9px solid transparent;border-top-color:var(--red)}
+.track small{top:110%}
+.track small:first-of-type{left:0;transform:none}
+#edge{left:var(--edge)}
+.track small:nth-of-type(3){left:80%}
+.track small:last-of-type{right:0;transform:none}
+.caption{margin-bottom:1em}
+#timeline{list-style:none;display:grid;padding:0;margin:.8em 0;flex:1}
+#timeline li{display:grid;grid-template-columns:auto 24% 1fr;gap:.8em;align-items:center;padding:.68em;color:var(--muted);font-size:var(--small);border-radius:10px}
+#timeline b{font-size:1.08em;color:var(--ink)}
+#timeline .active{background:#fff0e9}
+.options{display:flex;gap:.5em;flex-wrap:wrap;border-top:1px solid var(--edge);padding-top:1em}
+.options button{font-size:var(--small);font-weight:600;border:1px solid var(--edge);border-radius:10px;padding:.55em .3em;flex:1;white-space:nowrap}
+.options [aria-pressed=true],.choice:has(:checked){background:#fff0e7;border-color:var(--hot);color:var(--red)}
+.hashes{display:flex;flex-direction:column;justify-content:center;flex:1;margin-top:1em}
+code{display:block;overflow-wrap:anywhere;font-size:var(--small);margin:.4em 0 1em;background:var(--bg);padding:.72em;border-radius:8px}
+dialog{margin:auto;width:min(92vw,650px);max-height:90dvh;border:1px solid var(--edge);color:var(--ink);padding:var(--pad);border-radius:18px;box-shadow:0 18px 70px #0c13222b;font-size:clamp(16px,1.35vw,20px)}
+dialog::backdrop{background:#0a152869}
+.dialogHead{padding-bottom:.8em;border-bottom:1px solid var(--edge);margin-bottom:1em}
+#close{min-width:40px;color:var(--muted)}
+dialog h3,legend{font-size:1.15em;font-weight:700}
+dialog p{margin:.7em 0 1em;color:var(--muted);line-height:1.65}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+.choice{display:flex;align-items:center;gap:1em;border:1px solid var(--edge);border-radius:10px;margin-top:.8em;padding:.6em .85em;cursor:pointer}
+.choice input{accent-color:var(--red);width:1.15em;height:1.15em;flex-shrink:0;margin:0}
+.entry{width:100%;padding:.7em 0;text-align:left;border-top:1px solid var(--edge)}
+.entry small{text-align:right}
+.entry+p{margin-top:0;font-size:.92em}
+#clear,#back{margin:.5em auto 0;display:flex;font-size:.92em}
+@media(max-width:1100px){
+.lab{grid-template-columns:minmax(0,1.8fr) minmax(310px,1fr)}
+nav{margin-inline:2%}
+:lang(en) nav{margin-inline:0}
+.legend{gap:1em}
+}
+@media(max-width:900px){
+.lab{grid-template-columns:1fr}
+.wrap{width:94%}
+nav{margin-inline:0}
+.intro{display:block}
+#info{margin-top:.45em}
+#paper{min-height:420px}
+#ask{width:100%;margin-inline:0}
+aside{padding:var(--pad)}
+.result{font-size:54px}
+.phrase{font-size:36px}
+#progress em{margin:0}
+}
+@media(max-width:740px){
+:root{--pad:clamp(14px,4vw,22px);--body:clamp(14px,3.8vw,17px);--small:clamp(12px,3.25vw,15px);--h:clamp(17px,4.55vw,22px);--radius:12px}
+header .wrap{height:52px}
+header i{margin:0 .85em}
+.brand{font-size:clamp(18px,4.9vw,25px)}
+nav{margin-top:14px;align-items:start;gap:0}
+nav button,nav [aria-current]{width:20%;flex-direction:column;gap:6px;font-size:14px;position:relative}
+nav i,nav strong{display:none}
+nav small{display:block;white-space:nowrap;font-size:clamp(10px,3.03vw,14px);color:inherit;font-weight:600}
+nav span{border-width:1.5px;width:2em}
+nav button:not(:last-child):after,nav button:not(:first-child):before{content:"";position:absolute;height:1px;right:0;width:calc(50% - 20px);background:#a4adbe;top:14px}nav button:not(:first-child):before{left:0}
+.intro{margin:20px 1.8% 10px}
+h1{font-size:clamp(22px,6.7vw,34px)}
+#lead{font-size:clamp(14px,3.8vw,17px);margin-top:4px}
+#info{margin-top:3px;min-height:36px}
+.lab{gap:12px;margin-bottom:12px}
+#paper,aside{padding:var(--pad)}
+#paper{min-height:clamp(302px,79vw,420px)}
+.legend,.legend span{gap:.55em}
+.legend span:before{width:1.65em;border-width:2px}
+#plot{min-height:155px;margin:.25em 0 .55em}
+.control{padding-top:.18em}
+#reset{margin-left:.3em}
+input[type=range]{height:28px}
+input[type=range]::-webkit-slider-runnable-track{height:5px}
+input[type=range]::-webkit-slider-thumb{width:20px;height:20px;border-width:2px;margin-top:-7.5px}
+.result{font-size:44px;margin-bottom:.06em}
+.phrase{font-size:32px}
+dl{font-size:1em}
+.hint{margin:.7em 0 1em;padding-top:.65em}
+.hint p{font-size:14px}
+.primary{min-height:48px}
+footer .wrap{align-items:stretch;flex-direction:column;padding:12px 2% 20px;gap:10px;font-size:14px}
+#progress em{margin-left:auto}
+#bars{min-height:180px}
+#timeline li{gap:.5em;grid-template-columns:auto 23% 1fr}
+.options button{min-height:44px}
+#timeline+.options button{flex-basis:42%}
+.ruler{min-height:160px}
+.track span{font-size:12px}
+}
+@media(max-width:380px){
+.paperHead{flex-wrap:wrap}
+.legend{font-size:11px}
+header button{gap:.25em;font-size:13px}
+header i{margin-inline:.5em}
+nav small{letter-spacing:-.04em}
+.brand{letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Optical adjustments for the typefaces shipped with Windows. */
+.brand span{display:inline-block;transform:scale(1.22,2.25) translateY(-.35em) translateX(.04em)}
+h1:lang(zh-CN){letter-spacing:.025em}
+.result{letter-spacing:0}
+.hint p{text-wrap:balance;letter-spacing:.025em}
+#ask{background:#ed4614}
+#ask:hover{background:#c2370d}
+@media(min-width:901px){
+.intro{margin-top:clamp(24px,3.7vh,60px)}
+#paper{min-height:clamp(438px,min(39vw,57.9vh),610px)}
+aside{padding-top:calc(var(--pad)*.64)}
+.result{line-height:1.16;margin-bottom:.13em}
+.hint h3{gap:.6em}
+}
+@media(min-width:901px) and (max-height:870px){
+header .wrap{height:54px}
+nav{margin-top:17px}
+nav span{width:1.95em}
+.intro{margin:20px .9% 18px}
+h1{font-size:clamp(34px,5.55vh,48px)}
+#lead{font-size:clamp(16px,2.5vh,20px)}
+.lab{margin-bottom:16px}
+#paper,aside{padding-block:17px}
+#paper{min-height:clamp(404px,57.5vh,496px)}
+#plot{min-height:175px;margin-block:.15em .45em}
+.control{padding-top:.2em}
+.control input{height:29px}
+.result{font-size:clamp(54px,8.6vh,74px)}
+.phrase{font-size:clamp(28px,5vh,42px)}
+.hint{margin:.75em 0 1em;padding-top:.65em}
+.primary{min-height:56px}
+footer .wrap{min-height:52px}
+}
+@media(max-width:740px){
+.hint p{letter-spacing:0}
+#plot{min-height:165px}
+nav [aria-current] small{font-weight:800}
+}
+
+/* Fixed upstream JSON uses text-only rendering and wraps long fingerprints. */
+#content code{display:block;overflow-wrap:anywhere;word-break:break-word;margin:.45rem 0 1rem;font-size:.82em;}
+
+#content,.dialogHead h2{min-width:0;overflow-wrap:anywhere;word-break:break-word;}
+</style>
+
+
+
+
+
+</head>
+<body>
+<header><div class="wrap"><div class="brand" lang="en">Quant<span>_</span>Tutorial</div>
+<button id="notes"></button><i></i><button id="lang"></button></div></header>
+<main class="wrap">
+<nav></nav>
+<div class="intro"><div><h1 tabindex="-1"></h1><p id="lead"></p></div><button id="info"></button></div>
+<div class="lab"><section id="paper" aria-labelledby="paperTitle"></section><aside aria-labelledby="resultTitle">
+<div id="summary" aria-live="polite" aria-atomic="true"></div>
+<div class="hint"><h3 id="tipTitle"></h3><p id="tip"></p></div>
+<button class="primary" id="ask"></button>
+</aside></div>
+</main>
+<footer><div class="wrap"><span id="safety"></span><span id="progress"></span></div></footer>
+<dialog aria-labelledby="dialogTitle"><div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close"></button></div><div id="content"></div></dialog>
+<script>// All amounts in this fixture use integer fen. No market or engine data.
+(() => {
+  const anchors = [[0,0],[2,80],[5,185],[7,204],[9,160],[10,190],[10.5,102],
+    [14,245],[17,310],[18.5,269],[22,395],[25,420],[28,489],[31,226],
+    [34,380],[36,464],[37.5,454],[39.5,556],[40.25,515],[43,650],
+    [46,710],[48,605],[50.25,543],[52,597],[55,440],[56.5,498],[57.5,463],[59,515],[60,500]];
+  function series() {
+    let seed = 1230, j = 1;
+    return Array.from({length:241}, (_,i) => {
+      const x = i/4;
+      if (x > anchors[j][0]) j++;
+      const [a,b] = anchors[j-1], [c,d] = anchors[j];
+      seed = seed*16807 % 2147483647;
+      const noise = (x===a || x===c) ? 0 : Math.round((seed/2147483647 - .5)*54);
+      return Math.max(0, Math.round(b + (d-b)*(x-a)/(c-a)) + noise);
+    });
+  }
+  const sample = Object.freeze({
+    id:'QT-FIXED-01', type:'SYNTHETIC_ONLY', baseFen:1000000,
+    pathFen:Object.freeze(series()), amountPercentile:75, impactPercentile:97, high:90
+  });
+  const expected = '2a493beae4a31a98a0d9d16d3b30300f83ff25eb44bb7a51b515757934b93810';
+  const fee = bp => Math.round(sample.baseFen * bp / 10000);
+  const gap = bp => sample.pathFen.at(-1) - fee(bp);
+  // The isolated classroom ruler only. No market-state inference.
+  const band = low => sample.amountPercentile <= low ? 'LOW' : 'MID';
+  function serialize(changed=false) {
+    const pathFen = [...sample.pathFen];
+    if (changed) pathFen[240]++;
+    return JSON.stringify({...sample,pathFen});
+  }
+  async function verify(changed) {
+    const bytes = new TextEncoder().encode(serialize(changed));
+    const digest = await crypto.subtle.digest('SHA-256', bytes);
+    const hex = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2,'0')).join('');
+    return {hex,match:hex===expected};
+  }
+  globalThis.QT = Object.freeze({sample,expected,fee,gap,band,serialize,verify});
+})();
+</script>
+<script>// Generated from a verified, local synthetic-only course run. No live engine.
+globalThis.QT_UPSTREAM=Object.freeze({"actual_cost":"UNKNOWN","axes":[{"after":"NO_EXTREME","before":"LIQUIDITY_STRESS","id":"L","quality":1.0},{"after":"DIVERGENT","before":"DIVERGENT","id":"T","quality":1.0},{"after":"NO_EXTREME","before":"NO_EXTREME","id":"R","quality":1.0},{"after":"SEPARATE","before":"SEPARATE","id":"I","quality":1.0},{"after":"NO_EXTREME","before":"NO_EXTREME","id":"AR","quality":1.0}],"course_sha256":"2b18084ea4f6c220bb10acf99233c2cd4a4017a75f73ffe8383cfea28c9aa2b4","environment":{"dependencies":{"numpy":"2.2.6","scikit-learn":"1.9.1"},"python":"3.12.10"},"execution_allowed":false,"fingerprints":{"input_sha":"33128448e4067278d917e59035d07c50b360eb71ad8b45aab2d1efe0c04d44f8","profile_after":"7e33b2780f1696f9f97daf695dc70dee2d94eca03c773fe7720878d7edaefc42","profile_before":"31480b9bc0a7a15d05abbc24decc08d9f9c8e7470815377985c1879727e7b6e8","registry_hash":"c83542e7d4ebcc39e8bf260984fcb625380959b37b4ed0c970b998cf7aac725b","snapshot_after":"2f83531e9b36b96a7e37929ed2449af56985349dcb598d3b487604f94b6b1054","snapshot_before":"8404ab47eed760cc731bf14297c5a24ac710a39131682eecb8bab612f33a2abb"},"fixture_days":201,"future_return_label":"UNKNOWN","kind":"UPSTREAM_BUILD_TIME_SYNTHETIC","mode":"SYNTHETIC_ONLY","not_investment_advice":true,"platform_commit":"853a5aa89ee1ec7a584b732df5f265afa57d3776","replay":{"equal":true,"independent_sample":false,"performed":true},"risk_overlay":"DISABLED","source_json_sha256":"1ac8b6ca5d31d21635b5aa14c7e4bc87ba7b7aa01aafc7e6673410dcd2418fcc","tutorial_commit":"2438f620688096ee38a12a091f91b208d15a72a7"});
+</script>
+<script>// Each localized string is a [zh-CN, en] pair.
+globalThis.lessons = [
+  {
+    name:['表面盈利','Gross gain'], short:['表面盈利','Gain'],
+    title:['赚了 5 元，就算盈利吗？','Does a ¥5 gain mean a profit?'],
+    lead:['拖动成本滑杆，看看这笔假想收益还剩多少。','Move the fee slider to see how much of the gain remains.'],
+    question:['曲线最后停在 +5 元，能说明什么？','What does the +¥5 endpoint tell us?'],
+    choices:[['假想毛收益为正','The hypothetical gross gain is positive'],
+      ['已经扣除全部交易成本','All trading costs have been deducted'],
+      ['下一次也能盈利','The next attempt will be profitable']],
+    answer:0,
+    why:['曲线记录的是扣费前的数字。要判断实际盈亏，还缺少成交价格、数量和完整的成本记录。','The curve is before fees. Actual profit requires execution prices, quantities and a complete cost record.'],
+    conclusion:['只能观察到假想毛收益为正，真实盈亏未知。','Only the hypothetical gross gain is positive. Actual profit is unknown.']
+  },
+  {
+    name:['交易成本','Trading costs'], short:['交易成本','Fees'],
+    title:['多付 3 bp，结果会翻转吗？','What if fees rise by 3 bp?'],
+    lead:['点击柱子比较费率。每 1 bp 是基数的 0.01%，在这里等于 1 元。','Select a bar. One basis point (bp) is 0.01% of the base, or ¥1 here.'],
+    question:['基数 10,000 元、毛收益 5 元，扣一次 6 bp 费用后还剩多少？','On a ¥10,000 base with a ¥5 gain, what remains after one 6 bp fee?'],
+    choices:[['+2 元','+¥2'],['−1 元','−¥1'],['0 元','¥0']], answer:1,
+    why:['10,000 × 6 ÷ 10,000 = 6 元。5 − 6 = −1 元。只改一次费率，差额就可能变号。','10,000 × 6 ÷ 10,000 = ¥6. A ¥5 gain less ¥6 leaves −¥1. The fee alone can reverse the sign.'],
+    conclusion:['单边 3 bp 时剩 2 元，6 bp 时差额为 −1 元。退出费用等仍未知。','One fee leaves ¥2 at 3 bp and −¥1 at 6 bp. Exit costs remain unknown.']
+  },
+  {
+    name:['参数敏感性','Sensitivity'], short:['参数敏感性','Cutoff'],
+    title:['同一个 0.75，为什么会变？','Same 0.75, different label?'],
+    lead:['先猜一猜，再把低界从 0.70 调到 0.80。观察值和高界保持不变。','Predict the label, then move the low cutoff from 0.70 to 0.80. The observation and upper cutoff stay fixed.'],
+    question:['低界升到 0.80 后，为什么 0.75 从 MID 变成 LOW？','Why does 0.75 switch from MID to LOW when the cutoff rises to 0.80?'],
+    choices:[['样本成交额下降了','The observed amount fell'],['新阈值已经证明更有效','The new threshold proved more effective'],['只有分类边界移动了','Only the classification boundary changed']],answer:2,
+    why:['分位描述相对位置。低界越高，越多观测被归入 LOW。要比较误报与漏报，还需独立标签和预先确定的标准。','A percentile describes rank. Raising the low cutoff includes more observations in LOW. Comparing false alarms and misses needs independent labels and predefined criteria.'],
+    conclusion:['分位不变，边界改变分类。不能据此挑出最优规则。','A new cutoff changes the label, without demonstrating an optimal rule.']
+  },
+  {
+    name:['样本外与反证','Unseen tests'],short:['样本外与反证','Test'],
+    title:['这次测试还能算数吗？','Does this test still count?'],
+    lead:['假设流动性压力预示更高的执行成本。切换情景，判断何时该停止。','Suppose liquidity stress precedes higher execution costs. Switch scenarios and decide when to stop.'],
+    question:['看过最终测试结果后又改了阈值，接下来应该怎么做？','You adjusted the cutoff after seeing the final test. What now?'],
+    choices:[['把旧测试归入开发集，冻结后另找独立样本','Use the old test for development, freeze again and find new data'],['反复试到同一测试通过','Repeat until this test passes'],['把缺失的成交记录按零处理','Treat missing executions as zero']],answer:0,
+    why:['结果已经影响规则。重新冻结后，还须让训练标签的观察窗口在下一段开始前结束，避免未来信息泄漏。','The outcome influenced the rule. Freeze again and end each label window before the next split to avoid leakage.'],
+    conclusion:['测试后调参会消耗独立性。缺少真实成本时，假设未检验。','Tuning after the test breaks independence. Without real costs the hypothesis remains untested.']
+  },
+  {
+    name:['核验证据','Evidence'],short:['核验证据','Verify'],
+    title:['重算一次，证据就多了吗？','Does a replay add evidence?'],
+    lead:['核对固定样本的 SHA-256 摘要，再试着把副本的终点改动 0.01 元。','Check the fixed sample’s SHA-256, then change the endpoint of a copy by ¥0.01.'],
+    question:['同一份合成样本两次算出的摘要一致，能支持哪条结论？','What follows if the digest matches twice for the same synthetic input?'],
+    choices:[['已完成两次独立验证','There were two independent tests'],['本地样本内容与基准一致','The local sample matches the reference'],['已证实未来收益','Future gains are established']],answer:1,
+    why:['摘要只帮助核对内容。样本仍然只有一份。还需要独立观测和可核对的执行数据才能评估研究假设。','The digest checks content. There is still one sample. Testing the hypothesis requires independent observations and execution records.'],
+    conclusion:['本地核对不增加独立样本数。研究假设仍未检验。','Local checks add no independent sample. The hypothesis remains untested.']
+  }
+];
+globalThis.scenarios = [
+  {label:['事前冻结','Freeze first'],result:['可按计划测试','Ready to test'],step:2,
+   note:['先定主要终点为相对基准的执行成本增量，预期大于零。隔开标签窗口，再解封测试。消息冲击也可能抬高成本。','Predefine a positive increase in execution costs over a baseline. Separate label windows before testing. News shocks could also raise costs.']},
+  {label:['看完再调','Tune later'],result:['独立性失效','Test reused'],step:3,
+   note:['测试结果参与了调参。把这段数据并入开发集，记录尝试，重新冻结后再找未用过的样本。','The test informed tuning. Record the attempt, keep these data for development and find a fresh sample after freezing again.']},
+  {label:['没有增量','No increase'],result:['触发停止条件','Stop here'],step:3,
+   note:['假设独立测试中，相同条件下的执行成本没有增加。这是预设方向的反例，应报告负面结果并停止。','Imagine comparable cases in an independent test with no increase in costs. This challenges the predicted direction. Report the negative result and stop.']},
+  {label:['缺少成交','Missing fills'],result:['还无法判断','Unresolved'],step:3,
+   note:['课堂正缺少真实成交和费用，无法计算主要终点。保留 UNKNOWN，不能把缺失当成零，也无法据此推翻假设。','The classroom lacks actual fills and fees. The endpoint stays UNKNOWN. Missing data cannot establish zero cost or refute the hypothesis.']}
+];
+</script>
+<script>const $ = selector => document.querySelector(selector);
+const money = (fen, sign=true) => (fen<0?'−':fen>0 && sign?'+':'')+(Math.abs(fen)/100).toFixed(2);
+const fraction = n => (n/100).toFixed(2);
+const art = {
+  notes:'M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 8h9M7 12h5',
+  globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c-5.5 5-5.5 15 0 20 5.5-5 5.5-15 0-20Z',
+  data:'M3 6a9 3.5 0 1 0 18 0A9 3.5 0 1 0 3 6ZM3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0',
+  info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v6M12 7v.2',
+  bulb:'M9 17h6m-6 0c0-3-4.5-3.6-4.5-8A7.5 7.5 0 0 1 19.5 9c0 4.4-4.5 5-4.5 8v2a2.5 2.5 0 0 1-2.5 2.5h-1A2.5 2.5 0 0 1 9 19Z',
+  arrow:'M3 12h18m-7-7 7 7-7 7',check:'M4 12l5 5L20 6',
+  shield:'M12 2c3 2 6 3 9 3v6q0 7-9 11-9-4-9-11V5q5 0 9-3Zm-4 10 3 3 5-6',
+  reset:'M4 10a8.3 8.3 0 1 1 1.2 7M4 4v6h6',
+  close:'M5 5l14 14M19 5 5 19'
+};
+const icon = name => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${art[name]}"/></svg>`;
+
+// A native, focusable plot cursor. Slider and pointer share the same sample indices.
+function drawPath(bp, t) {
+  const el = $('#plot');
+  const w = el.clientWidth, h = el.clientHeight;
+  if (!w || !h) return;
+  const fs = Math.max(12,Math.min(20,w*.029));
+  const left=fs*1.9, right=w-fs*1.65, bottom=h-2.1*fs, top=fs*1.2;
+  const max = Math.max(8, Math.ceil(bp/2)*2);
+  const x = i=>left+(right-left)*i/240;
+  const y = n=>bottom-(bottom-top)*n/max;
+  const path = QT.sample.pathFen.map((v,i)=>x(i).toFixed(2)+','+y(v/100).toFixed(2)).join(' ');
+  const ticks = Array.from({length:max/2+1}, (_,i)=>2*i).map(v=>
+    `<path d="M${left} ${y(v)}H${right}" stroke="#cbd3df" stroke-dasharray="4 4"/>
+    <text x="${left-fs*.85}" y="${y(v)+fs*.34}" text-anchor="end">${v}</text>`).join('');
+  const steps = [0,10,20,30,40,50,60].map(v=>
+    `<path d="M${x(v*4)} ${bottom}v6" stroke="#222d41"/><text x="${x(v*4)}" y="${bottom+fs*1.55}" text-anchor="middle">${v}</text>`).join('');
+  const tagX=right-fs*2.37, tagY=y(5)-fs*3.12;
+  el.innerHTML=`<svg width="100%" height="100%" aria-hidden="true" font-size="${fs}" fill="#10192c">
+    <defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#ff5426" stop-opacity=".26"/><stop offset="1" stop-color="#ff5426" stop-opacity=".015"/></linearGradient></defs>
+    ${ticks}${steps}<path d="M${left} ${top}V${bottom}H${right}" fill="none" stroke="#263042" stroke-width="1.25"/>
+    <polygon points="${path} ${right},${bottom}" fill="url(#wash)"/>
+    <polyline points="${path}" stroke="#ff4c15" stroke-width="${Math.max(2,fs*.18)}" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    <path id="feeLine" d="M${left} ${y(bp)}H${right}" stroke="#485d7b" stroke-width="${fs*.145}" stroke-dasharray="7 5"/>
+    <g fill="#fa4c15"><circle cx="${right}" cy="${y(5)}" r="${fs*.9}" opacity=".2"/>
+    <circle cx="${right}" cy="${y(5)}" r="${fs*.41}" stroke="white" stroke-width="2"/>
+    <rect x="${tagX}" y="${tagY}" width="${fs*3.98}" height="${fs*1.67}" rx="6"/>
+    <path d="M${right-fs*.36} ${tagY+fs*1.6}h${fs*.72}l-${fs*.36} ${fs*.44}Z"/>
+    <text x="${tagX+fs*1.99}" y="${tagY+fs*1.21}" font-weight="700" fill="white" text-anchor="middle">+5.00</text></g>
+    <g id="cursor" visibility="hidden"><path stroke="#111929" stroke-dasharray="3 3"/><circle fill="#111929" r="5" stroke="white" stroke-width="2"/></g></svg><span id="readout" hidden></span>`;
+  function show(i, visible=true) {
+    i=Math.max(0,Math.min(240,i));
+    const value=QT.sample.pathFen[i];
+    const caption=t('位置 ','Step ')+(i/4)+' · '+money(value)+t(' 元',' CNY');
+    el.setAttribute('aria-valuenow',i/4);
+    el.setAttribute('aria-valuetext',caption);
+    $('#cursor').setAttribute('visibility',visible?'visible':'hidden');
+    $('#cursor path').setAttribute('d',`M${x(i)} ${top}V${bottom}`);
+    $('#cursor circle').setAttribute('cx',x(i));
+    $('#cursor circle').setAttribute('cy',y(value/100));
+    const box=$('#readout');
+    box.hidden=!visible;
+    box.textContent=caption;
+    box.style.left=Math.max(0,Math.min(w-box.offsetWidth,x(i)-box.offsetWidth/2))+'px';
+    box.style.top=(y(value/100)>h*.45? y(value/100)-50:y(value/100)+14)+'px';
+  }
+  const index=()=>Number(el.getAttribute('aria-valuenow')??60)*4;
+  const move=e=>show(Math.round(240*(e.clientX-el.getBoundingClientRect().left-left)/(right-left)));
+  el.onpointermove=el.onpointerdown=move;
+  el.onpointerleave=el.onblur=()=>show(index(),false);
+  el.onfocus=()=>show(index());
+  el.onkeydown=e=>{
+    const i=index();
+    const dest={ArrowLeft:i-1,ArrowDown:i-1,ArrowRight:i+1,ArrowUp:i+1,PageDown:i-40,PageUp:i+40,Home:0,End:240,Escape:i};
+    if(Object.hasOwn(dest,e.key)){ e.preventDefault();show(dest[e.key],e.key!=='Escape'); }
+  };
+  show(index(),document.activeElement===el);
+}
+
+function drawBars(bp,t) {
+  $('#bars').innerHTML = Array.from({length:11},(_,n)=>{
+    const value=QT.gap(n)/100;
+    return `<button data-bp="${n}" aria-pressed="${n===bp}" aria-label="${n} bp, ${money(value*100)} ${t('元','CNY')}">
+      <span style="top:${50-Math.max(0,value)*8}%;height:${Math.max(.8,Math.abs(value)*8)}%"></span>
+      <b style="${value>=0?'bottom':'top'}:${51+Math.abs(value)*8}%">${value>0?'+':''}${value}</b>
+      <small>${n}</small></button>`;
+  }).join('');
+}
+</script>
+<script>'use strict';
+const key='quant-tutorial:QT-FIXED-01:v1';
+const saved = (()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}})();
+const valid=(v,min,max,fallback)=>Number.isInteger(v)&&v>=min&&v<=max?v:fallback;
+let lang=saved.lang===1?1:0, page=valid(saved.page,0,4,0);
+let bp=valid(saved.bp,0,10,3), low=valid(saved.low,60,80,70), caseId=valid(saved.caseId,0,3,0);
+let changed=false, digest=null, checkId=0, storageOK=true;
+const done=lessons.map((l,i)=>{
+  const v=saved.done?.[i];
+  return i<2?valid(v,0,10,null):i===2?valid(v,60,80,null):i===3?valid(v,0,3,null):
+    ['original','copy'].includes(v)?v:null;
+});
+const t=(zh,en)=>lang?en:zh;
+const L=pair=>pair[lang];
+const unit=()=>t('元','CNY');
+const count=()=>done.filter(v=>v!==null).length;
+const current=()=>[bp,bp,low,caseId,changed?'copy':'original'][page];
+function save(){
+  try {localStorage.setItem(key,JSON.stringify({lang,page,bp,low,caseId,done}));storageOK=true}
+  catch{storageOK=false}
+}
+const dialog=$('dialog');
+function progress(){
+  $('nav').setAttribute('aria-label',t('学习路径','Course path'));
+  $('nav').innerHTML=lessons.map((l,i)=>`<button data-page="${i}" aria-label="${i+1} ${L(l.name)} ${done[i]!==null?t('已完成','completed'):''}" ${i===page?'aria-current="step"':''}>
+    <span>${done[i]!==null?icon('check'):'0'+(i+1)}</span><strong>${L(l.name)}</strong><small>${L(l.short)}</small></button>`).join('<i></i>');
+  $('#progress').innerHTML=t('学习进度','Progress')+` <b>${count()} / 5</b><em>${lessons.map((_,i)=>`<i class="${done[i]!==null?'done':''}"></i>`).join('')}</em>`;
+  $('#ask').innerHTML=(done[page]!==null?t('复习本节问题','Review question'):t('回答本节问题','Answer question'))+icon('arrow');
+}
+function render(focus=false){
+  document.documentElement.lang=t('zh-CN','en');
+  const l=lessons[page];
+  document.title=L(l.name)+' · Quant_Tutorial';
+  $('#notes').innerHTML=icon('notes')+t('研究记录','Notebook');
+  $('#lang').innerHTML=icon('globe')+t('EN','中文');
+  $('#lang').setAttribute('aria-label',t('Switch to English','切换为中文'));
+  $('#info').innerHTML=icon('data')+t('固定合成样本','Fixed synthetic sample')+icon('info');
+  $('#safety').innerHTML=icon('shield')+t('仅供教学 · 无真实行情或交易','Education only · No market data or trading');
+  $('h1').textContent=L(l.title);
+  $('#lead').textContent=L(l.lead);
+  $('#tipTitle').innerHTML=icon('bulb')+t('观察提示','What to notice');
+  progress();
+  const title=(s,extra='')=>`<div class="paperHead"><h2 id="paperTitle">${s}</h2>${extra}</div>`;
+  const range=(label,min,max)=>`<div class="control"><div><label for="range">${label}</label>
+    <button id="reset" aria-label="${t('恢复默认值','Reset value')}" title="${t('恢复默认值','Reset value')}">${icon('reset')}</button><output for="range"></output></div>
+    <input id="range" type="range" min="${min}" max="${max}" step="1">
+    <div class="ticks"><span>${fmt(min)}</span><span>${fmt(max)}</span></div></div>`;
+  let html;
+  if(page===0)html=title(t('毛收益路径','Gross gain')+' <small>'+unit()+'</small>',
+    `<div class="legend"><span>${t('假想毛收益','Gross')}</span><span>${t('单边费用','Fee')}</span></div>`)+
+    `<div id="plot" tabindex="0" role="slider" aria-label="${t('合成路径，左右键逐点查看','Synthetic path, use arrow keys to inspect')}" aria-valuemin="0" aria-valuemax="60"></div>`+range(t('单边费率','One-way fee'),0,10);
+  if(page===1)html=title(t('扣费后差额','After one fee')+' <small>'+unit()+'</small>','<small>'+t('横轴 · 单边费率','Fee rate')+' (bp)</small>')+
+    '<div id="bars"></div>'+range(t('单边费率','One-way fee'),0,10);
+  if(page===2)html=title(t('相对金额分位','Amount percentile'))+
+    `<div class="ruler"><div class="track"><b>0.75</b><span>LOW</span><span>MID</span><span>HIGH</span>
+    <small>0.50</small><small id="edge"></small><small>0.90</small><small>1.00</small></div></div>
+    <p class="caption">${t('局部刻度 0.50–1.00 · 低界含等号。分位表示在参考分布中的位置。','Zoomed to 0.50–1.00. LOW includes the boundary. A percentile gives relative rank.')}</p>`+range(t('低界','Low cutoff'),60,80);
+  if(page===3)html=title(t('研究流程','Study protocol'))+
+    `<ol id="timeline">${[['训练','Train','设定终点和可比基准','Define endpoint and baseline'],['验证','Validate','检验成本假设，记录所有尝试','Check costs and log every attempt'],['冻结','Freeze','锁定规则，隔开标签窗口','Lock rules and separate label windows'],['最终测试','Final test','仅使用未参与调参的数据','Use data untouched by tuning']].map(([a,b,c,d],i)=>`<li><span>0${i+1}</span><b>${t(a,b)}</b>${t(c,d)}</li>`).join('')}</ol>
+    <div class="options">${scenarios.map((s,i)=>`<button data-case="${i}">${L(s.label)}</button>`).join('')}</div>`;
+  if(page===4)html=title(t('样本指纹','Sample fingerprints'))+`<div class="hashes">
+    <b>${t('基准摘要','Expected')} · QT-FIXED-01</b><code>${QT.expected}</code>
+    <b>${t('本次计算','Computed')}</b><code id="hash"></code>
+    <p class="caption">${t('此处仅核对本地样本。上游构建期快照是另一份固定材料，不是本次页面计算。','Checks the local fixture only. The upstream build-time snapshot is a separate fixed artifact, not a live calculation.')}</p></div>
+    <div class="options"><button data-copy="0">${t('固定原样本','Original')}</button><button data-copy="1">${t('副本 +0.01 元','Copy +¥0.01')}</button><button id="verify">${t('重新核对','Recheck')}</button><button id="engine-evidence">${t('上游固定证据','Upstream evidence')}</button></div>`;
+  $('#paper').innerHTML=html;
+  if(page<=2){
+    $('#range').oninput=e=>adjust(Number(e.target.value));
+    $('#reset').onclick=()=>adjust(page===2?70:3);
+    if(page===0)observer.observe($('#plot'));
+  }
+  update();
+  if(focus){$('h1').focus({preventScroll:true}); window.scrollTo(0,0)}
+  save();
+}
+function fmt(n){return page===2?fraction(n):n+' bp'}
+function adjust(n){
+  if(page===2) low=n;
+  else bp=n;
+  update();save();
+}
+function summary(title,value,suffix,rows,tip){
+  $('#summary').innerHTML=`<h2 id="resultTitle">${title}</h2><div class="result ${suffix?'':'phrase'}">${value} <small>${suffix}</small></div>
+    <dl>${rows.map(([label,n])=>`<div><dt>${label}</dt><dd>${n}</dd></div>`).join('')}</dl>`;
+  $('#tip').textContent=tip;
+}
+function update(){
+  if(page<=2){
+    const n=current(),input=$('#range');
+    input.value=n;
+    input.style.setProperty('--p',((n-input.min)/(input.max-input.min)*100)+'%');
+    input.setAttribute('aria-valuetext',fmt(n));
+    $('output').textContent=fmt(n);
+  }
+  if(page<=1){
+    if(page===0)drawPath(bp,t);
+    else drawBars(bp,t);
+    const v=QT.gap(bp);
+    const tip=page===0?t('这里只扣了一次费用，退出成本、税费和滑点都还未知。','Only one fee is included. Exit costs, taxes and slippage are unknown.'):
+      t('按 10,000 元计算，5 bp 恰好抵消毛收益。','On ¥10,000, 5 bp exactly offsets the gain. ')+
+      (v>0?t('再加 '+v/100+' bp，差额就归零。','Another '+v/100+' bp would leave zero.'):v<0?t('当前费用已超过毛收益。','Fees now exceed the gain.'):t('再加 1 bp 就变成负数。','One more bp turns the gap negative.'));
+    summary(t('扣费后差额','After one fee'),money(v),unit(),[[t('假想毛收益','Gross gain'),'+5.00 '+unit()],[t('单边费用','One-way fee'),money(-QT.fee(bp))+' '+unit()]],tip);
+  }else if(page===2){
+    $('.track').style.setProperty('--edge',(low-50)*2+'%');
+    $('#edge').textContent=fraction(low);
+    $('.track').classList.toggle('low',low>=75);
+    summary(t('金额分类','Amount band'),QT.band(low),'',[[t('固定高界','Upper cutoff'),'0.90'],[t('固定冲击分位','Impact percentile'),'0.97']],
+      low<75?t('0.75 高于低界，落在中间区间。试着把低界调到 0.75，留意等号归哪一侧。','0.75 is above the low cutoff. Try setting the cutoff to 0.75 to see where equality falls.'):
+      t('0.75 小于或等于低界，归入 LOW。变化的是规则，观测值保持不变。','0.75 is at or below the cutoff. The rule changed while the observation stayed fixed.'));
+  }else if(page===3){
+    const scenario=scenarios[caseId];
+    document.querySelectorAll('[data-case]').forEach((b,i)=>b.setAttribute('aria-pressed',i===caseId));
+    document.querySelectorAll('li').forEach((li,i)=>li.classList.toggle('active',i===scenario.step));
+    summary(t('情景判断','Decision'),L(scenario.result),'',[[t('假想情景','Scenario'),L(scenario.label)],[t('真实成交','Real fills'),'UNKNOWN']],L(scenario.note));
+  }else verifySample();
+}
+async function verifySample(){
+  const id=++checkId;
+  digest=null;
+  document.querySelectorAll('[data-copy]').forEach((b,i)=>b.setAttribute('aria-pressed',!!i===changed));
+  $('#hash').textContent='…';
+  $('#ask').disabled=true;
+  let result;
+  try{ result=await QT.verify(changed) }catch{ result=null }
+  if(id!==checkId||page!==4)return;
+  digest=result;
+  $('#ask').disabled=false;
+  $('#hash').textContent=result?.hex??t('浏览器不支持本地核对，请通过 localhost 打开。','Digest unavailable. Open on localhost.');
+  summary(t('核对结果','Digest check'),!result?t('无法核对','Unavailable'):result.match?t('摘要一致','Match'):t('摘要不同','Mismatch'),'',
+    [[t('样本终点','Endpoint'),(changed?'5.01':'5.00')+' '+unit()],[t('独立样本数','Distinct samples'),'1']],
+    !result?t('核对未执行，不能报告复现成功。','No check ran. Do not claim a match.'):result.match?t('同一份输入得到相同摘要。重复核对不会多出一个独立样本。','The input matches the reference. Repeating the check adds no independent data.'):
+    t('先检查输入差异，再解释结果。副本仅用于对照，原样本没有被改写。','Inspect input differences first. A comparison copy leaves the original untouched.'));
+}
+const observer=new ResizeObserver(()=>{if(page===0&&$('#plot'))drawPath(bp,t)});
+function navigate(i){
+  observer.disconnect();checkId++;$('#ask').disabled=false;
+  page=i;changed=false;digest=null;
+  render(true);
+}
+$('nav').onclick=e=>{
+  const b=e.target.closest('button');
+  if(b)navigate(+b.dataset.page);
+};
+$('#paper').onclick=e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  if(b.hasAttribute('data-bp')){adjust(+b.dataset.bp);$('#bars [aria-pressed=true]').focus({preventScroll:true})}
+  if(b.hasAttribute('data-case')){caseId=+b.dataset.case;update();save()}
+  if(b.hasAttribute('data-copy')){changed=!!Number(b.dataset.copy);verifySample()}
+  if(b.id==='verify')verifySample();
+  if(b.id==='engine-evidence')showUpstream();
+};
+$('#lang').onclick=()=>{lang=1-lang;observer.disconnect();render()};
+
+function openPanel(title,html){
+  $('#dialogTitle').textContent=title;
+  $('#close').setAttribute('aria-label',t('关闭','Close'));
+  $('#close').innerHTML=icon('close');
+  $('#content').innerHTML=html;
+  if(!dialog.open)dialog.showModal();
+  dialog.scrollTop=0;
+}
+$('#close').onclick=()=>dialog.close();
+
+function showUpstream(){
+  const e=globalThis.QT_UPSTREAM;
+  openPanel(t('上游固定教学证据（构建期）','Fixed upstream teaching evidence (build time)'), '');
+  const panel=$('#content');
+  const add=(tag,value)=>{const n=document.createElement(tag);n.textContent=String(value);panel.append(n);return n;};
+  if(!e || e.kind!=='UPSTREAM_BUILD_TIME_SYNTHETIC' || e.mode!=='SYNTHETIC_ONLY'){
+    add('p',t('上游证据缺失，保持 UNKNOWN。','Upstream evidence unavailable; UNKNOWN.'));return;
+  }
+  add('p',t('以下来自发布版本的 course.py 实际离线输出。浏览器没有运行 Python 或 MarketExpert；本材料独立于 QT-FIXED-01，不是行情、预测或交易。','This fixed artifact was generated offline by the released course.py. The browser did not run Python or MarketExpert. It is separate from QT-FIXED-01; no market data, prediction or trading.'));
+  for(const a of e.axes) add('p',a.id+' · '+a.before+' → '+a.after+' · Q='+a.quality);
+  add('p',t('只有 L 改变；输入及指标注册表不变。质量不是收益概率，750日参考未满足。','Only L changes; input and registry stay fixed. Quality is not a probability of profit; the 750-day reference is unavailable.'));
+  add('p',t('上游重复核验（构建期）','Upstream replay (build time)')+': '+String(e.replay.equal)+' · '+t('不是独立样本','not an independent sample'));
+  for(const [label,hash] of Object.entries(e.fingerprints)){add('b',label);add('code',hash);}
+  add('p','Quant_Platform '+e.platform_commit+' · '+e.environment.python+' / NumPy '+e.environment.dependencies.numpy+' / scikit-learn '+e.environment.dependencies['scikit-learn']);
+  add('p',t('真实费用、未来收益、实际头寸：UNKNOWN；风险覆盖：DISABLED。','Actual costs, future returns and positions: UNKNOWN; risk overlay: DISABLED.'));
+}
+
+$('#info').onclick=()=>openPanel(t('固定合成样本','Fixed synthetic sample'),`
+<h3>QT-FIXED-01 · SYNTHETIC_ONLY</h3>
+<p>${t('基数 10,000 元。横轴为模拟位置 0–60，每 0.25 一点，共 241 点。固定锚点间做线性插值，再用种子 1230 加入扰动。终点固定为 +5 元。','Base ¥10,000. Positions 0–60 at 0.25 intervals give 241 points. Linear interpolation between fixed anchors and noise seeded with 1230 give a fixed endpoint of +¥5.')}</p>
+<p>${t('单边费用 = 基数 × 费率 ÷ 10,000。虚线是扣一次费用的参照，沿途不重复扣费。真实费用、成交量和未来收益标签均为 UNKNOWN。','One fee = base × bp ÷ 10,000. The dashed line is a single fee reference, never charged repeatedly. Actual costs, fills and future return labels are UNKNOWN.')}</p>
+<h3>${t('如何读课程状态卡','Reading the course axes')}</h3>
+<p>${t('L 流动性、T 趋势参与、R 风险、I 行业结构、AR 行业残差共振描述不同侧面。成交额不能辨认净流入，共振无法证明机构同仓。覆盖质量 Q=1 也不代表 100% 会盈利。','L liquidity, T trend participation, R risk, I industry structure and AR residual co-movement are descriptive. Volume does not identify net inflows. Co-movement cannot prove shared holdings. Coverage Q=1 is no probability of profit.')}</p>
+<p>${t('第三节仅练习金额分位分类，冲击分位固定为 0.97。第四节为假想流程。此页面不运行 MarketExpert。第五节可查看构建期上游证据，不能判断真实市场效果。','Lesson 3 isolates the amount rank with impact fixed at 0.97. Lesson 4 is hypothetical. This page does not run MarketExpert. Lesson 5 shows fixed build-time upstream evidence, not market effects.')}</p>`);
+$('#ask').onclick=()=>{
+  const l=lessons[page];
+  openPanel(t('本节问题','Lesson question'),`<fieldset><legend>${L(l.question)}</legend>
+    ${l.choices.map((pair,i)=>`<label class="choice"><input type="radio" name="answer" value="${i}">${L(pair)}</label>`).join('')}</fieldset>
+    <p id="feedback" role="status"></p><button id="grade" class="primary">${t('核对答案','Check answer')}</button>`);
+  const btn=$('#grade'), fb=$('#feedback');
+  btn.onclick=()=>{
+    const choice=$('input:checked');
+    if(!choice){fb.textContent=t('请先选一个答案。','Select one answer.');$('input[name=answer]').focus();return}
+    const correct=+choice.value===l.answer;
+    fb.textContent=(correct?t('答对了。','Correct. '):t('再想一想。','Try again. '))+L(l.why);
+    if(!correct)return;
+    done[page]=current();
+    save();progress();
+    $('fieldset').disabled=true;
+    const next=page<4?page+1:done.indexOf(null);
+    btn.innerHTML=(next<0?t('查看研究记录','View notebook'):t('下一节','Continue'))+icon('arrow');
+    btn.onclick=()=>{dialog.close();if(next<0)notes();else navigate(next)};
+    btn.scrollIntoView({block:'nearest'});
+  };
+};
+function snapshot(i,v){
+  if(i<2)return v+' bp · '+money(QT.gap(v))+' '+unit();
+  if(i===2)return fraction(v)+' · '+QT.band(v);
+  if(i===3)return L(scenarios[v].label);
+  return v==='copy'?t('副本 +0.01 元','Copy +¥0.01'):t('固定原样本','Original');
+}
+function notes(){
+  const unavailable=t('浏览器未允许保存，进度仅在本页有效。','Storage blocked. Progress lasts only on this page.');
+  openPanel(t('研究记录','Notebook')+' · '+count()+' / 5',`
+    <p>${storageOK?t('答对后在本浏览器记录当时的情景。点击章节可重做。','Correct answers save the scenario in this browser. Select a lesson to revisit.'):unavailable}</p>
+    ${lessons.map((l,i)=>`<button class="entry" data-goto="${i}"><b>0${i+1}　${L(l.name)}</b><small>${done[i]===null?t('待完成','Pending'):snapshot(i,done[i])}</small></button>
+    ${done[i]!==null?'<p>'+L(l.conclusion)+'</p>':''}`).join('')}
+    <p>${t('结论仅限合成观察。真实成交、费用与未来标签未知，研究假设未检验。','Synthetic observations only. Real fills, costs and future labels are unknown. The hypothesis remains untested.')}</p>
+    <button id="export" class="primary">${t('导出研究记录','Export notebook')} · JSON</button>
+    <button id="clear">${t('重置学习进度','Reset progress')}</button>`);
+  document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{dialog.close();navigate(+b.dataset.goto)});
+  $('#clear').onclick=()=>{
+    openPanel(t('重置学习进度？','Reset progress?'),`<p>${t('将清除本浏览器的五节答题记录，恢复默认参数。','Clear answers for all five lessons in this browser and restore defaults.')}</p>
+    <button class="primary" id="confirm">${t('确认重置','Confirm reset')}</button><button id="back">${t('取消','Cancel')}</button>`);
+    $('#back').onclick=notes;
+    $('#confirm').onclick=()=>{done.fill(null);bp=3;low=70;caseId=0;dialog.close();navigate(0)};
+  };
+  $('#export').onclick=async()=>{
+    let original=null,copy=null;
+    try{original=await QT.verify(false);copy=await QT.verify(true)}catch{}
+    const record={schema:'qt-ui-notes/1',locale:document.documentElement.lang,fixture:QT.sample,
+      expected:QT.expected,exportChecks:{original,copy},engineReplay:null,upstreamEvidence:globalThis.QT_UPSTREAM??null,
+      conclusion:['DESCRIPTIVE_SYNTHETIC','HYPOTHESIS_UNTESTED'],
+      unknown:['real_cost','fills','future_return','positions'],completed:count(),
+      lessons:lessons.map((l,i)=>({id:i+1,title:L(l.name),completed:done[i]!==null,
+        scenario:done[i]===null?null:snapshot(i,done[i]),conclusion:done[i]===null?null:L(l.conclusion)}))};
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+    a.download='Quant_Tutorial-notes.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  };
+}
+$('#notes').onclick=notes;
+render();
+</script>
+</body>
+</html>
