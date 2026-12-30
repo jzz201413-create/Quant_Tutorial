@@ -21,11 +21,13 @@
     $('#switchLab').textContent=open?t('← 五节课','← Course'):t('实验室 ↗','Lab ↗');
     root.hidden=!open;
     if(!open){
+      QTWelcome.end();
       document.title=L(lessons[page].name)+' · Quant_Tutorial';
       return;
     }
     document.title=t('合成金融实验室','Synthetic finance lab')+' · Quant_Tutorial';
-    if(tab===3){QTExpertView.render(root,names(),i=>{tab=i;route();root.querySelector('[aria-current]').focus()});return;}
+    if(tab===3){QTExpertView.render(root,names(),i=>{tab=i;QTWelcome.end();route();root.querySelector('[aria-current]').focus()});
+      root.insertAdjacentHTML('beforeend',QTSource.card(8,lang));return;}
     const titles=[t('一个极端值，能改变结论吗？','Can one outlier flip the sign?'),
       t('训练第一，换一段时间呢？','Does the training winner hold up?'),
       t('毛收益为正，扣费后呢？','What survives after fees?')];
@@ -46,8 +48,10 @@
           <button class="primary" id="downloadLab">${t('导出实验','Export lab')} ↓ JSON</button>
           <div id="checkLab" role="status"></div></aside></div>
       <div class="fine">${t('固定合成数据 · 种子 20261230 · 1 bp = 0.01% · 浏览器教学计算，无真实行情、交易或投资建议。','Synthetic seed 20261230 · 1 bp = 0.01% · Browser arithmetic only. No market data, trades or investment advice.')}</div>`;
+    root.insertAdjacentHTML('beforeend',QTSource.card(5+tab,lang));
+    QTWelcome.mount(root,step=>{tab=step===1?0:2;route();root.querySelector('#'+(step===1?'shock':'interval')).focus()});
     root.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
-      tab=Number(b.dataset.tab);route();root.querySelector('[aria-current]').focus();
+      tab=Number(b.dataset.tab);QTWelcome.end();route();root.querySelector('[aria-current]').focus();
     });
     $('#restore').onclick=()=>{Object.assign(p,api.defaults);route();$('#restore').focus()};
     root.querySelectorAll('input').forEach(el=>el.oninput=()=>{p[el.id]=el.valueAsNumber;updateLab()});
@@ -119,6 +123,15 @@
     $('#reading').innerHTML=`<h2>${label}</h2><strong>${value}</strong>${lines(stats)}<p>${tip}</p><small>${method}</small>`;
     $('#checkLab').textContent='';
   }
+  window.addEventListener('qt-walk',e=>{
+    const step=e.detail;
+    if(step===1)Object.assign(p,{day:1,shock:60,weight:0});
+    else Object.assign(p,{fee:10,interval:1});
+    tab=step===1?0:2;
+    if(!active())location.hash='lab';
+    else route();
+    window.scrollTo(0,0);
+  });
   $('#switchLab').onclick=()=>{location.hash=active()?'course':'lab'};
   window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
   $('#lang').addEventListener('click',route);

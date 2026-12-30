@@ -34,6 +34,9 @@ function render(focus=false){
   $('#notes').innerHTML=icon('notes')+t('研究记录','Notebook');
   $('#lang').innerHTML=icon('globe')+t('EN','中文');
   $('#lang').setAttribute('aria-label',t('Switch to English','切换为中文'));
+  $('#startGuide').textContent=t('新手导览','Quick guide');
+  $('#localFeedback').textContent=t('本地反馈','Local feedback');
+  $('#courseSource').innerHTML=QTSource.card(page,lang);
   $('#info').innerHTML=icon('data')+t('固定合成样本','Fixed synthetic sample')+icon('info');
   $('#safety').innerHTML=icon('shield')+t('仅供教学 · 无真实行情或交易','Education only · No market data or trading');
   $('h1').textContent=L(l.title);
@@ -193,7 +196,7 @@ $('#ask').onclick=()=>{
     <p id="feedback" role="status"></p><button id="grade" class="primary">${t('核对答案','Check answer')}</button>`);
   const btn=$('#grade'), fb=$('#feedback');
   btn.onclick=()=>{
-    const choice=$('input:checked');
+    const choice=$('#content input:checked');
     if(!choice){fb.textContent=t('请先选一个答案。','Select one answer.');$('input[name=answer]').focus();return}
     const correct=+choice.value===l.answer;
     fb.textContent=(correct?t('答对了。','Correct. '):t('再想一想。','Try again. '))+L(l.why);

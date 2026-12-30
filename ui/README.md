@@ -45,3 +45,9 @@ Open **Quant_Tutorial.html** for a self-contained offline graphical lesson. The 
 The notebook is local to the browser; export is JSON, not an account sync. After preparing the upstream Python environment, optional commands are: `python -B ui/build_evidence.py --platform-root ../Quant_Platform`, `node ui/build.cjs`, and `node ui/tests/qa.cjs` from the repository root. Read the parent README for the pinned dependency; no extra installation is needed for the HTML itself.
 
 MIT — see repository LICENSE. Style, icons and charts are local authored HTML/CSS/SVG; no bundled external images, fonts, analytics or vendor assets.
+
+## 新用户引导 / First time
+
+从课堂点击「新手导览」可完成两个可选实验；每页「原理与来源」是原创建议案例与一手来源短意译，不表示背书。页脚本地反馈只由用户主动复制或下载，不自动发出。请先阅读 [主仓库60–90秒入门](../README.md)。
+
+Quick guide provides two optional experiments. Each Principle & source card offers a teaching analogy, never a named investor’s actual strategy or endorsement. Local feedback remains local until you choose to share it.

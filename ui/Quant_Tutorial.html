@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JZiWBF1q2hi8ZvH2CBpAppY7KFock2JcUmub0v9tlzk=' 'sha256-pSXZ0HhGv0AP1NzjxaAYFjG9ievFj2eNliB3SCG+daw=' 'sha256-dk1hpscfG9vuQIbQ3K/eWUA4IHg3mTIzD2U/J7Xov1s=' 'sha256-2PuXrg/qDgeiA4X3cdq1PCtHruh4Wj+KWCN5ke3mbdo=' 'sha256-ZxCLJunJCcbKce10Fft/TDj3DxaxBUxbXjs9zrcokk8=' 'sha256-RQtnMf+IsPGt4WyGBFbMS6yNNZoMO5yYGH8W3jAmVPs=' 'sha256-8XvvzxoiNi28oE6+JI4BT5GmNgi/Z6YxfSSgW7SDed8=' 'sha256-6UgIoWpdNDSj1EVFEA8Ag2Ev97ZLAbTUKlfElVRcrpU=' 'sha256-21xOGuJOBzgmBhMB5X8C6puLOW/Z/0Pu4EU/r8i5FTI='; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JZiWBF1q2hi8ZvH2CBpAppY7KFock2JcUmub0v9tlzk=' 'sha256-pSXZ0HhGv0AP1NzjxaAYFjG9ievFj2eNliB3SCG+daw=' 'sha256-dk1hpscfG9vuQIbQ3K/eWUA4IHg3mTIzD2U/J7Xov1s=' 'sha256-2PuXrg/qDgeiA4X3cdq1PCtHruh4Wj+KWCN5ke3mbdo=' 'sha256-0Ts/6Umci6m4hDHX3MvxU/WkIAty8ClS5XyDhpUwiF8=' 'sha256-z6VEIkmKydIEgoF36yQXEN9hOv0uJ6TY8fFxunV9kLg=' 'sha256-EKd1sU6xk1U4l67kA9mcB6Alu4uCuTFvYePN9FrBxJA=' 'sha256-RQtnMf+IsPGt4WyGBFbMS6yNNZoMO5yYGH8W3jAmVPs=' 'sha256-8XvvzxoiNi28oE6+JI4BT5GmNgi/Z6YxfSSgW7SDed8=' 'sha256-6UgIoWpdNDSj1EVFEA8Ag2Ev97ZLAbTUKlfElVRcrpU=' 'sha256-vb5g7kMOOtYY7mPrvhQa7GmgEzhSDsnpsPIuWyhmyl0='; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Quant_Tutorial</title>
 <link rel="icon" href="data:,">
 <style>*{box-sizing:border-box}
@@ -323,7 +323,45 @@ nav [aria-current] small{font-weight:800}
 .expert-abstain{padding:.75em;background:#fff4db;border-radius:5px}
 #downloadExpert{margin-top:auto;min-height:50px}
 @media(max-width:740px){#studio nav button{width:25%}.expert-legend,.expert-rows{grid-template-columns:1fr}.expert-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.expert-curve>div{grid-template-columns:6em 1fr 3.4em}}
+
+/* Optional onboarding and source notes */
+.introActions,.walk-actions,.feedback-actions{display:flex;align-items:center;gap:.75em;flex-wrap:wrap}
+#startGuide,.walk-actions button,.feedback-actions button,#localFeedback{border:1px solid var(--edge);border-radius:8px;padding:.35em .75em;font-weight:600}
+#startGuide,.walk-actions button:first-child{color:var(--red);background:#fff4ee;border-color:#e8b9a6}
+#courseSource,#studio>.source-card{margin:0 0 1.5em}
+.source-card{background:#fff;border:1px solid var(--edge);border-radius:var(--radius);overflow:hidden;min-width:0}
+.source-card summary{display:flex;align-items:center;gap:.85em;padding:.8em 1em;cursor:pointer;list-style:none}
+.source-card summary::-webkit-details-marker{display:none}
+.source-card summary:focus-visible{outline-offset:-4px}
+.source-card summary>span:nth-child(2){min-width:0;flex:1}
+.source-card summary small,.source-card summary b{display:block}
+.source-card summary small,.source-chain small,.source-credit{font-size:.8em;color:var(--muted)}
+.source-card summary b{font-size:1.03em;font-weight:650}
+.source-mark{width:38px;height:38px;flex:none;display:flex;align-items:center;justify-content:center;gap:3px;border:1px solid #b8c9d5;border-radius:9px;background:#edf4f6}
+.source-mark i{display:block;width:5px;background:#32777b;border-radius:2px;height:12px}
+.source-mark i:nth-child(2){height:20px}.source-mark i:nth-child(3){height:15px}
+.source-open{color:var(--muted);font-size:1.3em}.source-card[open] .source-open{transform:rotate(45deg)}
+.source-body{border-top:1px solid var(--edge);padding:1em}
+.source-credit{font-weight:700;margin-bottom:.8em}
+.source-chain{padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.65em;margin:0 0 1em}
+.source-chain li{border-left:3px solid #32777b;background:#f2f6f7;border-radius:4px;padding:.55em .65em;min-width:0}
+.source-chain li:last-child{border-color:#bd663d;background:#fff5ee}
+.source-chain small,.source-chain span{display:block;overflow-wrap:anywhere}
+.source-chain span{font-size:.9em;font-weight:600;margin-top:.3em}
+.source-body a{color:#165e75;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+.source-note{font-size:.8em;color:var(--muted);margin-top:.65em}
+.walk{display:flex;justify-content:space-between;align-items:center;gap:1em;background:#fff4ee;border:1px solid #e8b9a6;border-radius:var(--radius);padding:.8em 1em;margin:0 0 1em}
+.walk small{color:var(--red);font-weight:700}
+.walk p{font-size:var(--small)}
+.walk-actions{flex:none}
+.inLab footer{display:block}.inLab footer #progress{display:none}
+#feedbackText{display:block;width:100%;margin:.5em 0;padding:.65em;border:1px solid var(--edge);border-radius:8px;font:inherit;resize:vertical;color:var(--ink);background:white}
+.feedback-actions button{min-height:42px}
+@media(max-width:900px){.source-chain{grid-template-columns:repeat(2,minmax(0,1fr))}.walk{align-items:flex-start;flex-direction:column}.introActions{margin-top:.45em}}
+@media(max-width:480px){.source-chain{grid-template-columns:1fr}.source-chain li{display:grid;grid-template-columns:1fr 1.5fr;gap:.5em;align-items:center}.source-chain span{margin:0}.source-card summary{gap:.55em}.source-mark{width:32px;height:32px}.walk-actions{flex-wrap:wrap}footer .wrap{gap:.5em}}
 </style>
+
+
 
 
 
@@ -339,15 +377,16 @@ nav [aria-current] small{font-weight:800}
 <button id="switchLab"></button><button id="notes"></button><i></i><button id="lang"></button></div></header>
 <main class="wrap">
 <nav></nav>
-<div class="intro"><div><h1 tabindex="-1"></h1><p id="lead"></p></div><button id="info"></button></div>
+<div class="intro"><div><h1 tabindex="-1"></h1><p id="lead"></p></div><div class="introActions"><button id="startGuide"></button><button id="info"></button></div></div>
 <div class="lab"><section id="paper" aria-labelledby="paperTitle"></section><aside aria-labelledby="resultTitle">
 <div id="summary" aria-live="polite" aria-atomic="true"></div>
 <div class="hint"><h3 id="tipTitle"></h3><p id="tip"></p></div>
 <button class="primary" id="ask"></button>
 </aside></div>
+<section id="courseSource" aria-label="Source"></section>
 </main>
 <div class="wrap" role="main" id="studio" hidden></div>
-<footer><div class="wrap"><span id="safety"></span><span id="progress"></span></div></footer>
+<footer><div class="wrap"><span id="safety"></span><span id="progress"></span><button id="localFeedback"></button></div></footer>
 <dialog aria-labelledby="dialogTitle"><div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close"></button></div><div id="content"></div></dialog>
 <script>// All amounts in this fixture use integer fen. No market or engine data.
 (() => {
@@ -539,6 +578,53 @@ function drawBars(bp,t) {
 }
 </script>
 <script>'use strict';
+// Source associations are teaching analogies. No source is fetched by the page.
+globalThis.QTSource=(()=>{
+ const refs={
+  buffett:['Warren Buffett / Berkshire Hathaway','2008 Shareholder Letter','2008','https://www.berkshirehathaway.com/letters/2008ltr.pdf'],
+  soros:['George Soros','Anatomy of a Crisis – The Living History of the Last 30 Years: Economic Theory?','2010','https://www.georgesoros.com/2010/04/09/anatomy_of_a_crisis_-_the_living_history_of_the_last_30_years_economic_theo/'],
+  marks:['Howard Marks / Oaktree','The Calculus of Value','','https://www.oaktreecapital.com/insights/memo/the-calculus-of-value'],
+  aqr:['Cliff Asness / AQR','The Replication Crisis That Wasn’t','','https://www.aqr.com/insights/perspectives/the-replication-crisis-that-wasnt'],
+  costs:['AQR research team','Trading Costs','','https://www.aqr.com/insights/research/working-paper/trading-costs'],
+  dalio:['Ray Dalio / Bridgewater','Our Founder','','https://www.bridgewater.com/our-founder'],
+  jane:['Jane Street research team','Can you use autoregressive diffusion to generate market data?','','https://blog.janestreet.com/can-you-use-autoregressive-diffusion-to-generate-market-data/']
+ };
+ // Each chain follows information, exposure, behavior or cash flow, price or execution, failure.
+ const cards=[
+  ['buffett',['价格与价值需要分别判断。','Price and value need separate judgments.'],[
+   ['看到毛收益','Observe gross gain'],['本金承担价格变化','Capital exposed to price changes'],['一次费用减少差额','One fee reduces the gap'],['净差额随费率变化','Net gap changes with fees'],['缺退出成本，无法推断盈利','Exit costs missing, profit unknown']]],
+  ['costs',['交易规模和执行会改变实际成本。','Scale and execution affect actual costs.'],[
+   ['给定费率','Set a fee rate'],['固定本金暴露','Fixed capital exposure'],['每次成交产生费用','Each trade incurs a fee'],['扣费后差额变化','After-fee gap changes'],['滑点与税费未知','Slippage and taxes unknown']]],
+  ['soros',['认知与价格可能形成反馈。','Perceptions and prices can feed back.'],[
+   ['观察金额分位','Observe amount rank'],['分位描述参与程度','Rank describes participation'],['参与变化可能影响行为','Participation may affect behavior'],['价格冲击需另行观察','Price impact needs observation'],['改阈值不会改变成交','A cutoff cannot change trades']]],
+  ['aqr',['独立样本有助于检验研究发现。','Independent samples help test findings.'],[
+   ['列出研究假设','State the hypothesis'],['识别风险暴露','Identify risk exposure'],['冻结规则与失败门槛','Freeze rules and failure gates'],['在新样本检验结果','Test outcomes on new data'],['反复调参污染测试','Repeated tuning contaminates testing']]],
+  ['jane',['合成数据的长期行为需要检查。','Long-run behavior of generated data needs checking.'],[
+   ['固定生成规则','Fix the generation rule'],['限定合成样本暴露','Bound synthetic exposure'],['重复生成同一输入','Regenerate the same input'],['核对摘要与结果','Compare digests and results'],['摘要一致不证明真实性','Matching hashes do not prove realism']]],
+  ['aqr',['因子关系需要跨样本检验。','Factor relationships need tests across samples.'],[
+   ['观察 F 与次日标签','Observe F and next labels'],['极端值改变幅度','Outlier changes magnitude'],['排序只保留相对位置','Ranks retain relative order'],['IC 与 RankIC 可异号','IC and RankIC can differ in sign'],['移除冲击后重算','Remove the shock and recompute']]],
+  ['aqr',['筛选后的结果需要独立检验。','Selection needs independent testing.'],[
+   ['仅查看训练结果','Inspect training only'],['权重改变因子暴露','Weights change factor exposure'],['选出并冻结训练赢家','Select and freeze the winner'],['观察样本外毛收益','Observe holdout gross returns'],['看过后调参仅供探索','Post-holdout tuning is exploratory']]],
+  ['costs',['执行成本与换手和规模有关。','Execution costs depend on turnover and scale.'],[
+   ['设定调仓间隔','Set the review interval'],['持有不同资产路径','Hold a different asset path'],['买卖产生单边费用','Entry and exit incur fees'],['毛收益减费用得差额','Gross less fees gives the gap'],['少换手不保证更高净值','Lower turnover need not improve net']]],
+  ['dalio',['风险平衡需要看整体暴露。','Risk balance requires viewing aggregate exposure.'],[
+   ['读取容量与风险代理','Read capacity and risk proxies'],['从现金提出配置','Propose allocation from cash'],['约束裁剪并保留现金','Constraints clip and retain cash'],['仅显示配置意图','Show intent only'],['全局证据未知则 ABSTAIN','Unknown global evidence means ABSTAIN']]]
+ ];
+ function card(index,lang){
+  const [ref,concept,chain]=cards[index], [author,title,year,url]=refs[ref];
+  const tr=(zh,en)=>lang?en:zh;
+  return '<details class="source-card"><summary><span class="source-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><small>'+tr('原理与来源','Principle & source')+'</small><b>'+concept[lang]+'</b></span><span class="source-open" aria-hidden="true">＋</span></summary>'+
+   '<div class="source-body"><p class="source-credit">'+author+' · '+(year||tr('年份未标明','Year unspecified'))+'</p>'+
+   '<ol class="source-chain">'+chain.map((v,i)=>'<li><small>'+['01','02','03','04','05'][i]+' · '+[
+    tr('信息','Information'),tr('经济暴露','Exposure'),tr('行为 / 现金流 / 风险','Behavior / cash flow / risk'),tr('价格 / 执行','Price / execution'),tr('失效条件','Failure condition')][i]+'</small><span>'+v[lang]+'</span></li>').join('')+'</ol>'+
+   '<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+title+' ↗</a>'+
+   (index===0?'<p class="source-credit">Howard Marks / Oaktree · <a href="'+refs.marks[3]+'" target="_blank" rel="noopener noreferrer">The Calculus of Value ↗</a></p>':'')+
+   '<p class="source-note">'+tr('教学类比与原创意译。非人物或机构的策略、背书或预测。','Teaching analogy and original paraphrase. No strategy attribution, endorsement or prediction.')+'</p></div></details>';
+ }
+ return Object.freeze({card});
+})();
+</script>
+<script>'use strict';
 const key='quant-tutorial:QT-FIXED-01:v1';
 const saved = (()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}})();
 const valid=(v,min,max,fallback)=>Number.isInteger(v)&&v>=min&&v<=max?v:fallback;
@@ -574,6 +660,9 @@ function render(focus=false){
   $('#notes').innerHTML=icon('notes')+t('研究记录','Notebook');
   $('#lang').innerHTML=icon('globe')+t('EN','中文');
   $('#lang').setAttribute('aria-label',t('Switch to English','切换为中文'));
+  $('#startGuide').textContent=t('新手导览','Quick guide');
+  $('#localFeedback').textContent=t('本地反馈','Local feedback');
+  $('#courseSource').innerHTML=QTSource.card(page,lang);
   $('#info').innerHTML=icon('data')+t('固定合成样本','Fixed synthetic sample')+icon('info');
   $('#safety').innerHTML=icon('shield')+t('仅供教学 · 无真实行情或交易','Education only · No market data or trading');
   $('h1').textContent=L(l.title);
@@ -733,7 +822,7 @@ $('#ask').onclick=()=>{
     <p id="feedback" role="status"></p><button id="grade" class="primary">${t('核对答案','Check answer')}</button>`);
   const btn=$('#grade'), fb=$('#feedback');
   btn.onclick=()=>{
-    const choice=$('input:checked');
+    const choice=$('#content input:checked');
     if(!choice){fb.textContent=t('请先选一个答案。','Select one answer.');$('input[name=answer]').focus();return}
     const correct=+choice.value===l.answer;
     fb.textContent=(correct?t('答对了。','Correct. '):t('再想一想。','Try again. '))+L(l.why);
@@ -785,6 +874,52 @@ function notes(){
 }
 $('#notes').onclick=notes;
 render();
+</script>
+<script>'use strict';
+globalThis.QTWelcome=(()=>{
+ let step=0;
+ const end=()=>{step=0};
+ function go(n){step=n;window.dispatchEvent(new CustomEvent('qt-walk',{detail:n}))}
+ function mount(root,move){
+  if(!step)return;
+  const box=document.createElement('section');
+  box.className='walk';box.setAttribute('aria-label',t('新手导览','Quick guide'));
+  box.innerHTML='<div><small>'+t('可选导览','Optional guide')+' · '+step+'/2</small><p>'+
+   (step===1?t('将 D1 冲击从 60 调到 0，观察 IC 从 −0.585 到 1，RankIC 从 0.118 到 1。','Move D1 shock from 60 to 0. IC moves from −0.585 to 1 and RankIC from 0.118 to 1.'):
+   t('保持单边费率 10 bp，将每日调仓改为隔日。固定本金假想结果从 −26 变为 +11 bp，持有路径也会变化。','Keep the fee at 10 bp and review every two days. The hypothetical fixed-base result moves from −26 to +11 bp; holdings also change.'))+
+   '</p></div><div class="walk-actions"><button id="walkNext">'+(step===1?t('下一步 · 换手 →','Next · Turnover →'):t('完成导览','Finish guide'))+'</button><button id="walkClose">'+t('关闭','Close')+'</button></div>';
+  root.querySelector('.intro').after(box);
+  box.querySelector('#walkNext').onclick=()=>{if(step===1)go(2);else{end();box.remove();root.querySelector('[aria-current]').focus()}};
+  box.querySelector('#walkClose').onclick=()=>{end();box.remove();root.querySelector('[aria-current]').focus()};
+ }
+ $('#startGuide').onclick=()=>go(1);
+ $('#localFeedback').onclick=()=>{
+  openPanel(t('本地反馈','Local feedback'),'');
+  const content=$('#content');
+  const p=document.createElement('p');
+  p.textContent=t('仅在本地编辑。请勿填写姓名、路径、账号或私人数据。复制或下载由你主动操作，页面不会发送反馈。','Edit locally. Omit names, paths, accounts and private data. Copy or download only when you choose. Nothing is sent.');
+  const label=document.createElement('label');label.textContent=t('反馈草稿','Feedback draft');
+  const text=document.createElement('textarea');text.id='feedbackText';text.rows=7;
+  text.value=t('页面（课程或实验）：\n操作步骤：\n预期结果：\n实际结果：','Page (lesson or lab):\nSteps: \nExpected: \nActual: ');
+  label.append(text);content.append(p,label);
+  const actions=document.createElement('div');actions.className='feedback-actions';
+  const copy=document.createElement('button');copy.textContent=t('复制文本','Copy text');
+  const download=document.createElement('button');download.textContent=t('下载文本','Download text');
+  const status=document.createElement('p');status.setAttribute('role','status');
+  copy.onclick=async()=>{
+   try{await navigator.clipboard.writeText(text.value);status.textContent=t('已复制','Copied')}
+   catch{text.focus();text.select();status.textContent=t('请使用复制快捷键。','Use your copy shortcut.')}
+  };
+  download.onclick=()=>{
+   const a=document.createElement('a');a.download='quant-tutorial-feedback.txt';
+   a.href=URL.createObjectURL(new Blob([text.value],{type:'text/plain;charset=utf-8'}));a.click();
+   setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+   status.textContent=t('已准备下载','Download started');
+  };
+  actions.append(copy,download);content.append(actions,status);text.focus();
+ };
+ return Object.freeze({mount,end});
+})();
 </script>
 <script>// Standalone classroom arithmetic. No engine, feeds or trading interfaces.
 'use strict';
@@ -994,11 +1129,13 @@ globalThis.QTExpertView=(()=>{
     $('#switchLab').textContent=open?t('← 五节课','← Course'):t('实验室 ↗','Lab ↗');
     root.hidden=!open;
     if(!open){
+      QTWelcome.end();
       document.title=L(lessons[page].name)+' · Quant_Tutorial';
       return;
     }
     document.title=t('合成金融实验室','Synthetic finance lab')+' · Quant_Tutorial';
-    if(tab===3){QTExpertView.render(root,names(),i=>{tab=i;route();root.querySelector('[aria-current]').focus()});return;}
+    if(tab===3){QTExpertView.render(root,names(),i=>{tab=i;QTWelcome.end();route();root.querySelector('[aria-current]').focus()});
+      root.insertAdjacentHTML('beforeend',QTSource.card(8,lang));return;}
     const titles=[t('一个极端值，能改变结论吗？','Can one outlier flip the sign?'),
       t('训练第一，换一段时间呢？','Does the training winner hold up?'),
       t('毛收益为正，扣费后呢？','What survives after fees?')];
@@ -1019,8 +1156,10 @@ globalThis.QTExpertView=(()=>{
           <button class="primary" id="downloadLab">${t('导出实验','Export lab')} ↓ JSON</button>
           <div id="checkLab" role="status"></div></aside></div>
       <div class="fine">${t('固定合成数据 · 种子 20261230 · 1 bp = 0.01% · 浏览器教学计算，无真实行情、交易或投资建议。','Synthetic seed 20261230 · 1 bp = 0.01% · Browser arithmetic only. No market data, trades or investment advice.')}</div>`;
+    root.insertAdjacentHTML('beforeend',QTSource.card(5+tab,lang));
+    QTWelcome.mount(root,step=>{tab=step===1?0:2;route();root.querySelector('#'+(step===1?'shock':'interval')).focus()});
     root.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
-      tab=Number(b.dataset.tab);route();root.querySelector('[aria-current]').focus();
+      tab=Number(b.dataset.tab);QTWelcome.end();route();root.querySelector('[aria-current]').focus();
     });
     $('#restore').onclick=()=>{Object.assign(p,api.defaults);route();$('#restore').focus()};
     root.querySelectorAll('input').forEach(el=>el.oninput=()=>{p[el.id]=el.valueAsNumber;updateLab()});
@@ -1092,6 +1231,15 @@ globalThis.QTExpertView=(()=>{
     $('#reading').innerHTML=`<h2>${label}</h2><strong>${value}</strong>${lines(stats)}<p>${tip}</p><small>${method}</small>`;
     $('#checkLab').textContent='';
   }
+  window.addEventListener('qt-walk',e=>{
+    const step=e.detail;
+    if(step===1)Object.assign(p,{day:1,shock:60,weight:0});
+    else Object.assign(p,{fee:10,interval:1});
+    tab=step===1?0:2;
+    if(!active())location.hash='lab';
+    else route();
+    window.scrollTo(0,0);
+  });
   $('#switchLab').onclick=()=>{location.hash=active()?'course':'lab'};
   window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
   $('#lang').addEventListener('click',route);
