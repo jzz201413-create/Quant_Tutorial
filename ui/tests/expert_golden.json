@@ -1,0 +1,499 @@
+[
+  {
+    "schema": "qt-expert-capacity/1",
+    "parameters": {
+      "scale": 6,
+      "participation": 100,
+      "risk": 75,
+      "liquidity": 50,
+      "capacity": true,
+      "riskOn": true,
+      "liquidityOn": true,
+      "microA": "KNOWN",
+      "microB": "UNKNOWN"
+    },
+    "result": {
+      "scope": "BROWSER_SYNTHETIC_ONLY",
+      "executionAllowed": false,
+      "ordersAllowed": false,
+      "returns": "NOT_TESTED",
+      "status": "PROPOSED_ONLY_PARTIAL_CAPACITY",
+      "nav": 100000000,
+      "risk": 75,
+      "liq": 50,
+      "rows": [
+        {
+          "id": "SYN_MICRO_A",
+          "syntheticADV": 500000,
+          "status": "KNOWN",
+          "cap": 500000,
+          "off": 25000000,
+          "ceiling": 500000,
+          "amount": 250000
+        },
+        {
+          "id": "SYN_MICRO_B",
+          "syntheticADV": 2000000,
+          "status": "UNKNOWN",
+          "cap": null,
+          "off": 25000000,
+          "ceiling": null,
+          "amount": 0
+        },
+        {
+          "id": "SYN_LIQ_A",
+          "syntheticADV": 50000000,
+          "status": "KNOWN",
+          "cap": 50000000,
+          "off": 25000000,
+          "ceiling": 25000000,
+          "amount": 12500000
+        },
+        {
+          "id": "SYN_LIQ_B",
+          "syntheticADV": 100000000,
+          "status": "KNOWN",
+          "cap": 100000000,
+          "off": 25000000,
+          "ceiling": 25000000,
+          "amount": 12500000
+        }
+      ],
+      "totals": {
+        "OFF": 100000000,
+        "knownClip": 24500000,
+        "halt": 0,
+        "unknown": 25000000,
+        "allocated": 25250000,
+        "cash": 74750000,
+        "global": 25250000
+      }
+    }
+  },
+  {
+    "schema": "qt-expert-capacity/1",
+    "parameters": {
+      "scale": 8,
+      "participation": 100,
+      "risk": 75,
+      "liquidity": 50,
+      "capacity": true,
+      "riskOn": true,
+      "liquidityOn": true,
+      "microA": "KNOWN",
+      "microB": "HALT"
+    },
+    "result": {
+      "scope": "BROWSER_SYNTHETIC_ONLY",
+      "executionAllowed": false,
+      "ordersAllowed": false,
+      "returns": "NOT_TESTED",
+      "status": "PROPOSED_ONLY",
+      "nav": 10000000000,
+      "risk": 75,
+      "liq": 50,
+      "rows": [
+        {
+          "id": "SYN_MICRO_A",
+          "syntheticADV": 500000,
+          "status": "KNOWN",
+          "cap": 500000,
+          "off": 2500000000,
+          "ceiling": 500000,
+          "amount": 250000
+        },
+        {
+          "id": "SYN_MICRO_B",
+          "syntheticADV": 2000000,
+          "status": "HALT",
+          "cap": 0,
+          "off": 2500000000,
+          "ceiling": 0,
+          "amount": 0
+        },
+        {
+          "id": "SYN_LIQ_A",
+          "syntheticADV": 50000000,
+          "status": "KNOWN",
+          "cap": 50000000,
+          "off": 2500000000,
+          "ceiling": 50000000,
+          "amount": 25000000
+        },
+        {
+          "id": "SYN_LIQ_B",
+          "syntheticADV": 100000000,
+          "status": "KNOWN",
+          "cap": 100000000,
+          "off": 2500000000,
+          "ceiling": 100000000,
+          "amount": 50000000
+        }
+      ],
+      "totals": {
+        "OFF": 10000000000,
+        "knownClip": 7349500000,
+        "halt": 2500000000,
+        "unknown": 0,
+        "allocated": 75250000,
+        "cash": 9924750000,
+        "global": 75250000
+      }
+    }
+  },
+  {
+    "schema": "qt-expert-capacity/1",
+    "parameters": {
+      "scale": 5,
+      "participation": 100,
+      "risk": 75,
+      "liquidity": 50,
+      "capacity": true,
+      "riskOn": true,
+      "liquidityOn": true,
+      "microA": "KNOWN",
+      "microB": "KNOWN"
+    },
+    "result": {
+      "scope": "BROWSER_SYNTHETIC_ONLY",
+      "executionAllowed": false,
+      "ordersAllowed": false,
+      "returns": "NOT_TESTED",
+      "status": "PROPOSED_ONLY",
+      "nav": 10000000,
+      "risk": 75,
+      "liq": 50,
+      "rows": [
+        {
+          "id": "SYN_MICRO_A",
+          "syntheticADV": 500000,
+          "status": "KNOWN",
+          "cap": 500000,
+          "off": 2500000,
+          "ceiling": 500000,
+          "amount": 250000
+        },
+        {
+          "id": "SYN_MICRO_B",
+          "syntheticADV": 2000000,
+          "status": "KNOWN",
+          "cap": 2000000,
+          "off": 2500000,
+          "ceiling": 2000000,
+          "amount": 1000000
+        },
+        {
+          "id": "SYN_LIQ_A",
+          "syntheticADV": 50000000,
+          "status": "KNOWN",
+          "cap": 50000000,
+          "off": 2500000,
+          "ceiling": 2500000,
+          "amount": 1250000
+        },
+        {
+          "id": "SYN_LIQ_B",
+          "syntheticADV": 100000000,
+          "status": "KNOWN",
+          "cap": 100000000,
+          "off": 2500000,
+          "ceiling": 2500000,
+          "amount": 1250000
+        }
+      ],
+      "totals": {
+        "OFF": 10000000,
+        "knownClip": 2500000,
+        "halt": 0,
+        "unknown": 0,
+        "allocated": 3750000,
+        "cash": 6250000,
+        "global": 3750000
+      }
+    }
+  },
+  {
+    "schema": "qt-expert-capacity/1",
+    "parameters": {
+      "scale": 6,
+      "participation": 100,
+      "risk": null,
+      "liquidity": 50,
+      "capacity": true,
+      "riskOn": true,
+      "liquidityOn": true,
+      "microA": "KNOWN",
+      "microB": "UNKNOWN"
+    },
+    "result": {
+      "scope": "BROWSER_SYNTHETIC_ONLY",
+      "executionAllowed": false,
+      "ordersAllowed": false,
+      "returns": "NOT_TESTED",
+      "status": "ABSTAIN_PARTIAL",
+      "nav": 100000000,
+      "risk": null,
+      "liq": 50,
+      "rows": [
+        {
+          "id": "SYN_MICRO_A",
+          "syntheticADV": 500000,
+          "status": "KNOWN",
+          "cap": 500000,
+          "off": 25000000,
+          "ceiling": 500000,
+          "amount": null
+        },
+        {
+          "id": "SYN_MICRO_B",
+          "syntheticADV": 2000000,
+          "status": "UNKNOWN",
+          "cap": null,
+          "off": 25000000,
+          "ceiling": null,
+          "amount": null
+        },
+        {
+          "id": "SYN_LIQ_A",
+          "syntheticADV": 50000000,
+          "status": "KNOWN",
+          "cap": 50000000,
+          "off": 25000000,
+          "ceiling": 25000000,
+          "amount": null
+        },
+        {
+          "id": "SYN_LIQ_B",
+          "syntheticADV": 100000000,
+          "status": "KNOWN",
+          "cap": 100000000,
+          "off": 25000000,
+          "ceiling": 25000000,
+          "amount": null
+        }
+      ],
+      "totals": {
+        "OFF": 100000000,
+        "knownClip": 24500000,
+        "halt": 0,
+        "unknown": 25000000,
+        "allocated": null,
+        "cash": null,
+        "global": null
+      }
+    }
+  },
+  {
+    "schema": "qt-expert-capacity/1",
+    "parameters": {
+      "scale": 6,
+      "participation": 100,
+      "risk": 75,
+      "liquidity": null,
+      "capacity": true,
+      "riskOn": true,
+      "liquidityOn": true,
+      "microA": "HALT",
+      "microB": "UNKNOWN"
+    },
+    "result": {
+      "scope": "BROWSER_SYNTHETIC_ONLY",
+      "executionAllowed": false,
+      "ordersAllowed": false,
+      "returns": "NOT_TESTED",
+      "status": "ABSTAIN_PARTIAL",
+      "nav": 100000000,
+      "risk": 75,
+      "liq": null,
+      "rows": [
+        {
+          "id": "SYN_MICRO_A",
+          "syntheticADV": 500000,
+          "status": "HALT",
+          "cap": 0,
+          "off": 25000000,
+          "ceiling": 0,
+          "amount": null
+        },
+        {
+          "id": "SYN_MICRO_B",
+          "syntheticADV": 2000000,
+          "status": "UNKNOWN",
+          "cap": null,
+          "off": 25000000,
+          "ceiling": null,
+          "amount": null
+        },
+        {
+          "id": "SYN_LIQ_A",
+          "syntheticADV": 50000000,
+          "status": "KNOWN",
+          "cap": 50000000,
+          "off": 25000000,
+          "ceiling": 25000000,
+          "amount": null
+        },
+        {
+          "id": "SYN_LIQ_B",
+          "syntheticADV": 100000000,
+          "status": "KNOWN",
+          "cap": 100000000,
+          "off": 25000000,
+          "ceiling": 25000000,
+          "amount": null
+        }
+      ],
+      "totals": {
+        "OFF": 100000000,
+        "knownClip": 0,
+        "halt": 25000000,
+        "unknown": 25000000,
+        "allocated": null,
+        "cash": null,
+        "global": null
+      }
+    }
+  },
+  {
+    "schema": "qt-expert-capacity/1",
+    "parameters": {
+      "scale": 6,
+      "participation": 100,
+      "risk": 75,
+      "liquidity": 50,
+      "capacity": false,
+      "riskOn": false,
+      "liquidityOn": false,
+      "microA": "KNOWN",
+      "microB": "UNKNOWN"
+    },
+    "result": {
+      "scope": "BROWSER_SYNTHETIC_ONLY",
+      "executionAllowed": false,
+      "ordersAllowed": false,
+      "returns": "NOT_TESTED",
+      "status": "PROPOSED_ONLY",
+      "nav": 100000000,
+      "risk": 100,
+      "liq": 100,
+      "rows": [
+        {
+          "id": "SYN_MICRO_A",
+          "syntheticADV": 500000,
+          "status": "BYPASS",
+          "cap": null,
+          "off": 25000000,
+          "ceiling": 25000000,
+          "amount": 25000000
+        },
+        {
+          "id": "SYN_MICRO_B",
+          "syntheticADV": 2000000,
+          "status": "BYPASS",
+          "cap": null,
+          "off": 25000000,
+          "ceiling": 25000000,
+          "amount": 25000000
+        },
+        {
+          "id": "SYN_LIQ_A",
+          "syntheticADV": 50000000,
+          "status": "BYPASS",
+          "cap": null,
+          "off": 25000000,
+          "ceiling": 25000000,
+          "amount": 25000000
+        },
+        {
+          "id": "SYN_LIQ_B",
+          "syntheticADV": 100000000,
+          "status": "BYPASS",
+          "cap": null,
+          "off": 25000000,
+          "ceiling": 25000000,
+          "amount": 25000000
+        }
+      ],
+      "totals": {
+        "OFF": 100000000,
+        "knownClip": 0,
+        "halt": 0,
+        "unknown": 0,
+        "allocated": 100000000,
+        "cash": 0,
+        "global": 0
+      }
+    }
+  },
+  {
+    "schema": "qt-expert-capacity/1",
+    "parameters": {
+      "scale": 7,
+      "participation": 10,
+      "risk": 25,
+      "liquidity": 50,
+      "capacity": true,
+      "riskOn": true,
+      "liquidityOn": true,
+      "microA": "KNOWN",
+      "microB": "KNOWN"
+    },
+    "result": {
+      "scope": "BROWSER_SYNTHETIC_ONLY",
+      "executionAllowed": false,
+      "ordersAllowed": false,
+      "returns": "NOT_TESTED",
+      "status": "PROPOSED_ONLY",
+      "nav": 1000000000,
+      "risk": 25,
+      "liq": 50,
+      "rows": [
+        {
+          "id": "SYN_MICRO_A",
+          "syntheticADV": 500000,
+          "status": "KNOWN",
+          "cap": 50000,
+          "off": 250000000,
+          "ceiling": 50000,
+          "amount": 12500
+        },
+        {
+          "id": "SYN_MICRO_B",
+          "syntheticADV": 2000000,
+          "status": "KNOWN",
+          "cap": 200000,
+          "off": 250000000,
+          "ceiling": 200000,
+          "amount": 50000
+        },
+        {
+          "id": "SYN_LIQ_A",
+          "syntheticADV": 50000000,
+          "status": "KNOWN",
+          "cap": 5000000,
+          "off": 250000000,
+          "ceiling": 5000000,
+          "amount": 1250000
+        },
+        {
+          "id": "SYN_LIQ_B",
+          "syntheticADV": 100000000,
+          "status": "KNOWN",
+          "cap": 10000000,
+          "off": 250000000,
+          "ceiling": 10000000,
+          "amount": 2500000
+        }
+      ],
+      "totals": {
+        "OFF": 1000000000,
+        "knownClip": 984750000,
+        "halt": 0,
+        "unknown": 0,
+        "allocated": 3812500,
+        "cash": 996187500,
+        "global": 11437500
+      }
+    }
+  }
+]

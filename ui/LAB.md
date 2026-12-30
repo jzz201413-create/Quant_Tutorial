@@ -45,3 +45,19 @@ Open **Quant_Tutorial.html**, choose **EN → Lab** or append `#lab`. Use arrows
 3. On the holdout, compare daily and two-day reviews at 10 bp per side. Fixed-base daily returns add. Entry and exit each cost one side, switches two. One bp equals 0.01%. Net changes from −26 to +11 bp because both holdings and costs change.
 
 Export JSON and use the commands above for independent Python arithmetic and full Node replay. Hashes detect changes against a trusted reference and do not authenticate authorship.
+
+## 第四实验：专家约束 / Expert capacity
+
+实验室第四页（Expert capacity）使用完全虚构的四个资产，始终等权25%，初始全现金。横轴是 10^5–10^8 合成资金；ADV参与率 0.1%–5%，风险总仓位和流动性总换动预算可分别关闭或选择未知。未知容量保留现金（null，不是实际容量0），明确停牌才是零代理；已知资产按 min(OFF, ADV×参与率) 裁剪。全局约束取启用预算的较小值，按原OFF总额缩放各已知上限。未分配金额不再配，关闭专家仅教学反事实。全局证据未知则拒答，不给完整ON计划。图示不是收益曲线；本课不测试真正交易、费用或收益，也没有真实市场输入。所有金额以整数分计算。
+
+The fourth lab uses four fictitious equal-weight assets, starting entirely from cash. Change capital from 10^5 to 10^8, participation from 0.1% to 5%, and toggle the three experts independently. Unknown capacity reserves cash (null is not a true zero); confirmed halts have zero assumed capacity. Known assets clip against ADV×participation. Apply the smaller enabled risk gross cap and from-cash turnover budget against the original OFF denominator. Cash is never redistributed. Missing global constraints abstain from a complete ON intent. This is not a return curve, investment advice or execution validation.
+
+Default 1,000,000 currency units: OFF 1,000,000, ON 252,500, cash 747,500 (245,000 known-capacity clip + 250,000 unknown reserve + 252,500 global clip). The downloadable `qt-expert-capacity/1` is an independent synthetic teaching record; it contains no upstream execution, cost or return claims. Recompute locally (not authentication):
+
+```sh
+node --test ui/tests/expert.cjs
+python -B ui/tests/expert_replay.py QT-expert.json
+node ui/tests/expert_browser.cjs
+```
+
+Seven golden fixtures were checked against Quant_Platform expert-constraints commit 42fa9fd54f1530badfff6cb0081daf8389e574be, using its E22 sandbox as an independent Python reference (disabled capacity is modeled as the explicit non-binding teaching cap). All fixture assets are synthetic.

@@ -4,7 +4,7 @@
   let tab=0;
   const signed=n=>(n>0?'+':'')+n;
   const active=()=>location.hash==='#lab';
-  const names=()=>[t('截面排序','Ranking'),t('样本外','Holdout'),t('换手成本','Turnover')];
+  const names=()=>[t('截面排序','Ranking'),t('样本外','Holdout'),t('换手成本','Turnover'),t('专家约束','Expert capacity')];
   const controls=()=>[
     ['day','weight','shock'],['weight'],['fee','interval']
   ][tab];
@@ -25,6 +25,7 @@
       return;
     }
     document.title=t('合成金融实验室','Synthetic finance lab')+' · Quant_Tutorial';
+    if(tab===3){QTExpertView.render(root,names(),i=>{tab=i;route();root.querySelector('[aria-current]').focus()});return;}
     const titles=[t('一个极端值，能改变结论吗？','Can one outlier flip the sign?'),
       t('训练第一，换一段时间呢？','Does the training winner hold up?'),
       t('毛收益为正，扣费后呢？','What survives after fees?')];

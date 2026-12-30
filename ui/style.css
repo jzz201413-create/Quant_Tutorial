@@ -291,3 +291,27 @@ nav [aria-current] small{font-weight:800}
  .brand{font-size:16px}
  header button{font-size:12px}
 }
+/* Capacity experiment additions, using the existing studio theme. */
+#studio nav button{min-width:0}
+.expert-sheet h2{margin:.9em 0 .4em}
+.expert-stack{display:flex;height:26px;border-radius:5px;overflow:hidden;background:#edf1f6}
+.expert-stack i{display:block}
+.expert-legend{display:grid;grid-template-columns:1fr 1fr;gap:.55em .85em;font-size:.82em;margin:.8em 0}
+.expert-legend div{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:.35em}
+.expert-legend i{display:block;width:10px;height:10px;border-radius:2px}
+.expert-legend b,.expert-rows span{overflow-wrap:anywhere}
+.expert-rows{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.expert-rows article{display:grid;grid-template-columns:1fr 1fr;gap:.3em;padding:.7em;background:var(--bg);border:1px solid var(--edge);border-radius:6px;font-size:.78em}
+.expert-rows small{text-align:right}
+.expert-rows span{min-width:0}
+.expert-curve>div{display:grid;grid-template-columns:6.8em 1fr 3.5em;align-items:center;gap:.6em;font-size:.82em;margin:.38em 0}
+.expert-curve>div>div{background:#edf1f6;height:12px;border-radius:3px;overflow:hidden}
+.expert-curve i{display:block;height:100%;background:#167978}
+.expert-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7em;margin-top:1em;font-size:.82em}
+.expert-toggle{display:flex;align-items:center;gap:.3em;min-width:0}
+.expert-toggle input{width:1.1em;height:1.1em;flex:none;accent-color:#167978}
+.expert-select{display:flex;flex-direction:column;gap:.3em;min-width:0}
+.expert-select select{max-width:100%;min-width:0;padding:.4em;border:1px solid var(--edge);border-radius:5px;background:white;color:inherit}
+.expert-abstain{padding:.75em;background:#fff4db;border-radius:5px}
+#downloadExpert{margin-top:auto;min-height:50px}
+@media(max-width:740px){#studio nav button{width:25%}.expert-legend,.expert-rows{grid-template-columns:1fr}.expert-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.expert-curve>div{grid-template-columns:6em 1fr 3.4em}}
